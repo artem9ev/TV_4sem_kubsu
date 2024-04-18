@@ -3,31 +3,38 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Aspose.Words;
-using Aspose.Words.Saving;
+using System.Xml.Linq;
+using DocumentFormat.OpenXml.Packaging;
+using DocumentFormat.OpenXml.Wordprocessing;
 
 namespace TV_Artemev_Shadrina_24gr
 {
     internal class FileCreator
     {
-        private Document _doc;
-        private DocumentBuilder _builder;
-        private string _desctopPath;
+        private string _savingPath;
+
+        public string SavingPath{ get { return _savingPath; } set { _savingPath = value; } }
 
         public FileCreator()
         {
-            _desctopPath = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
+            _savingPath = $"{Environment.GetFolderPath(Environment.SpecialFolder.Desktop)}\\default_v.docx";
         }
-
-        public void CreateNewWord(string str, string name)
+        public void CreateWordDoc(string filepath, string msg)
         {
-            _doc = new Document();
-            _builder = new DocumentBuilder(_doc);
+            using (WordprocessingDocument doc = WordprocessingDocument.Create(filepath, DocumentFormat.OpenXml.WordprocessingDocumentType.Document))
+            {
+                // Add a main document part. 
+                MainDocumentPart mainPart = doc.AddMainDocumentPart();
 
-            _builder.Writeln(str);
+                // Create the document structure and add some text.
+                mainPart.Document = new Document();
+                Body body = mainPart.Document.AppendChild(new Body());
+                Paragraph para = body.AppendChild(new Paragraph());
+                Run run = para.AppendChild(new Run());
 
-            SaveOutputParameters s = _doc.Save($"{_desctopPath}\\{name}.docx");
-            Console.WriteLine($"saved file: {_desctopPath}\\{name}.docx");
+                // String msg contains the text, "Hello, Word!"
+                run.AppendChild(new Text(msg));
+            }
         }
     }
 }
