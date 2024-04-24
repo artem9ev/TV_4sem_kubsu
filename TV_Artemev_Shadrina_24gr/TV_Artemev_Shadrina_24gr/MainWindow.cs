@@ -61,5 +61,10 @@ namespace TV_Artemev_Shadrina_24gr
         {
             savePath_textBox.Text = saveFileDialog.FileName;
         }
+
+        private void checkBox1_CheckedChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }

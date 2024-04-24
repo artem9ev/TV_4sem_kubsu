@@ -78,7 +78,7 @@
             // 
             // fileText_richTextBox
             // 
-            this.fileText_richTextBox.Location = new System.Drawing.Point(76, 183);
+            this.fileText_richTextBox.Location = new System.Drawing.Point(60, 194);
             this.fileText_richTextBox.Name = "fileText_richTextBox";
             this.fileText_richTextBox.Size = new System.Drawing.Size(295, 96);
             this.fileText_richTextBox.TabIndex = 4;
