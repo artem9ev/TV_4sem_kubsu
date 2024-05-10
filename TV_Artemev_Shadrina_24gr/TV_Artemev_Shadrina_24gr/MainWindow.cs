@@ -42,6 +42,7 @@ namespace TV_Artemev_Shadrina_24gr
 
         } 
 
+        // кнопка "Сохранить файл"
         private void saveFile_button_Click(object sender, EventArgs e)
         {
             _savePath = savePath_textBox.Text;
@@ -52,6 +53,7 @@ namespace TV_Artemev_Shadrina_24gr
             }
         }
 
+        // кнопка "Указать путь"
         private void openSaveFileDialog_button_Click(object sender, EventArgs e)
         {
             saveFileDialog.ShowDialog();
