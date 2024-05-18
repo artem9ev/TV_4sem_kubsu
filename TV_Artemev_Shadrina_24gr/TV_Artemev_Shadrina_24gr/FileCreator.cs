@@ -36,26 +36,29 @@ namespace TV_Artemev_Shadrina_24gr
 
                 Body body = mainPart.Document.AppendChild(new Body());
 
-                Paragraph para = new Paragraph();
-                Run run = new Run(_runProperties);
+                TopicFirst topicFirst = new TopicFirst(body);
+                topicFirst.Generate();
+
+                /*Paragraph para = new Paragraph();
+                Run run = new Run(_runProperties);*/
 
                 // добавление формулы
-                XMLMath.Paragraph math_para = new XMLMath.Paragraph();
+                /*XMLMath.Paragraph math_para = new XMLMath.Paragraph();
                 XMLMath.Run math_run = new XMLMath.Run(_mathProperties);
-                XMLMath.OfficeMath formula = new XMLMath.OfficeMath();
+                XMLMath.OfficeMath formula = new XMLMath.OfficeMath();*/
 
                 // Добавление функции к объекту OfficeMath
 
                 // пример добавления элемента формулы с индексом и степенью
-                AddSubSupElement(formula, msg, "индекс", "степень");
+                //AddSubSupElement(formula, msg, "индекс", "степень");
 
                 //math_formula.AppendChild(ss_script);
-                math_run.AppendChild(formula);
+                /*math_run.AppendChild(formula);
 
                 math_para.AppendChild(math_run);
                 para.AppendChild(math_para);
 
-                body.AppendChild(para);
+                body.AppendChild(para);*/
             }
             Console.WriteLine("File saved!");
         }
