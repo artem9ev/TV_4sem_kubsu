@@ -71,9 +71,29 @@
     <Reference Include="WindowsBase" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Ex1v27.cs" />
+    <Compile Include="Exercises\Exercise01.cs" />
+    <Compile Include="Exercises\Exercise10.cs" />
+    <Compile Include="Exercises\Exercise02.cs" />
+    <Compile Include="Exercises\Exercise03.cs" />
+    <Compile Include="Exercises\Exercise04.cs" />
+    <Compile Include="Exercises\Exercise05.cs" />
+    <Compile Include="Exercises\Exercise06.cs" />
+    <Compile Include="Exercises\Exercise07.cs" />
+    <Compile Include="Exercises\Exercise08.cs" />
+    <Compile Include="Exercises\Exercise09.cs" />
+    <Compile Include="Exercises\Exercise11.cs" />
+    <Compile Include="Exercises\Exercise12.cs" />
+    <Compile Include="Exercises\Exercise13.cs" />
+    <Compile Include="Exercises\Exercise14.cs" />
+    <Compile Include="Exercises\Exercise15.cs" />
+    <Compile Include="Exercises\Exercise16.cs" />
+    <Compile Include="Exercises\Exercise17.cs" />
+    <Compile Include="Exercises\Exercise18.cs" />
+    <Compile Include="Exercises\Exercise19.cs" />
+    <Compile Include="Exercises\Exercise20.cs" />
+    <Compile Include="Exercises\Exercise21.cs" />
     <Compile Include="FileCreator.cs" />
-    <Compile Include="Exercise.cs" />
+    <Compile Include="Exercises\Exercise.cs" />
     <Compile Include="MainWindow.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -82,9 +102,7 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Topic.cs" />
-    <Compile Include="TopicFirst.cs" />
-    <Compile Include="TVMath.cs" />
+    <Compile Include="TMath.cs" />
     <EmbeddedResource Include="MainWindow.resx">
       <DependentUpon>MainWindow.cs</DependentUpon>
     </EmbeddedResource>

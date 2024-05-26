@@ -6,9 +6,9 @@ using System.Threading.Tasks;
 
 namespace TV_Artemev_Shadrina_24gr
 {
-    internal static class TVMath
+    internal static class TMath
     {
-        public static int Combinations(int n, int k)
+        public static int Comb(int n, int k)
         {
             int c = 1;
             int z = 1;
@@ -19,5 +19,15 @@ namespace TV_Artemev_Shadrina_24gr
             }
             return c / z;
         }
+        public static int Fact(int n)
+        {
+            int p = 1;
+            for (int i = 2; i <= n; i++)
+            {
+                p *= i;
+            }
+            return p;
+        }
+
     }
 }
