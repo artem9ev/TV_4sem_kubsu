@@ -38,16 +38,18 @@ namespace TV_Artemev_Shadrina_24gr
         }
         protected override void v28()
         {
-            int n0 = rand.Next(6, 10);
-            int chernik1 = n0 - 4;
-            int chernik2 = rand.Next(4, 6);
-            int cgush = n0 - chernik2;
-            text = $"{number}. В киоске продаются стаканчики мороженого разных видов: шоколадное, пломбир, а также с наполнителями " +
-                $"из карамели, вареной сгущенки, черники. Студент для себя и своих друзей покупает наугад {n0} стаканчиков мороженого. " +
-                $"Какова вероятность, что он купил: а) 2 пломбира, 2 шоколадных и {chernik1} с черникой; " +
-                $"б) {chernik2} стаканчика с черничным наполнителем и {cgush} с вареной сгущенкой?";
-            answer1 = 4f * chernik1 / 125f;
-            answer2 = chernik2 * cgush / 25f;
+            int tef = rand.Next(3, 6);
+            int emf = rand.Next(2, 5);
+            int imek = rand.Next(2, 5);
+            int mf = rand.Next(2, 5);
+            int n = tef + emf + imek + mf;
+            text = $"{number}. На олимпиаде по математике в десятку сильнейших попали {tef} команды теплоэнергетического факультета" +
+                $" (ТЭФ), {emf} команды электромеханического факультета (ЭМФ), {imek} команды — института менеджмента и экономики " +
+                $"(ИМЭК) и {mf} команда — механического факультета (МФ). Какова вероятность того, что: " +
+                $"а) все призовые места будут заняты командами ТЭФа; " +
+                $"б) на первом, втором и третьем месте окажутся команды ЭМФа, МФа и ИМЭКа соответственно?";
+            answer1 = TMath.Comb(tef, 3) / TMath.Comb(n, 3);
+            answer2 = (float)emf * mf * imek / n / (n - 1) / (n - 2);
         }
 
         public override void Generate(int number)
@@ -73,7 +75,7 @@ namespace TV_Artemev_Shadrina_24gr
         {
             Paragraph para = new Paragraph();
             Run run = new Run();
-            Text t = new Text($"{number}. a) {answer1};    б) {answer2};");
+            Text t = new Text($"{number}. a) {answer1}; б) {answer2};");
             run.AppendChild(t);
             para.AppendChild(run);
             body.AppendChild(para);

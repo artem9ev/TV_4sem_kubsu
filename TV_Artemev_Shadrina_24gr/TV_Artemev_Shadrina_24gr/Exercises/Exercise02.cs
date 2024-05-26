@@ -22,22 +22,6 @@ namespace TV_Artemev_Shadrina_24gr
         }
         protected override void v27()
         {
-            int min = 2;
-            int max = 5;
-            int numRyab, numYabl, numVish;
-            numRyab = rand.Next(min, max);
-            numYabl = rand.Next(min, max);
-            numVish = numRyab;
-            text = $"{number}. Садовод решил посадить вдоль дорожки к дому в ряд {numRyab} рябины, {numYabl} яблони и {numVish} вишни. " +
-                $"Он подготовил саженцы и выкопал ямы для посадки. Пока садовод отдыхал, его племянник, решив помочь дяде, " +
-                $"посадил деревца, не зная нужной последовательности. Какова вероятность, что: а) посадка окажется точно такой, " +
-                $"какой ее задумал дядя; б) на своих местах окажутся только яблони?";
-            float fact = TMath.Fact(numRyab) * TMath.Fact(numYabl) * TMath.Fact(numVish);
-            answer1 = fact * fact / TMath.Fact(numRyab + numYabl + numVish);
-            answer2 = answer1;
-        }
-        protected override void v28()
-        {
             int n0 = rand.Next(6, 10);
             int chernik1 = n0 - 4;
             int chernik2 = rand.Next(4, 6);
@@ -48,6 +32,21 @@ namespace TV_Artemev_Shadrina_24gr
                 $"б) {chernik2} стаканчика с черничным наполнителем и {cgush} с вареной сгущенкой?";
             answer1 = 4f * chernik1 / 125f;
             answer2 = chernik2 * cgush / 25f;
+        }
+        protected override void v28()
+        {
+            int yabl0 = rand.Next(4, 7);
+            int grush0 = rand.Next(4, 7);
+            int apel0 = rand.Next(4, 7);
+            int n0 = yabl0 + grush0 + apel0;
+            int n1 = rand.Next(4, 7);
+            int yabl1 = rand.Next(1, 4);
+            int grush1 = n1 - yabl1;
+            int yabl2 = 1, apel2 = 1, grush2 = n1 - 2;
+            text = $"{number}. В корзине лежат {yabl0} яблок, {grush0} груш и {apel0} апельсина. Наташа наугад вынимает {n1} фрукта. " +
+                $"Какова вероятность, что среди них: а) {yabl1} яблока и {grush1} груши; б) яблоко, апельсин и {grush2} груши?";
+            answer1 = TMath.Comb(yabl0, yabl1) * TMath.Comb(grush0, grush1) / TMath.Comb(n0, n1);
+            answer2 = TMath.Comb(yabl0, yabl2) * TMath.Comb(apel0, apel2) * TMath.Comb(grush0, grush2) / TMath.Comb(n0, n1);
         }
 
         public override void Generate(int number)

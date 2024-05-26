@@ -17,107 +17,52 @@ namespace TV_Artemev_Shadrina_24gr
         private string savingQuestionsPath;
         private string savingAnswersPath;
         private Random random;
+        private List<Exercise> allExList;
 
         public string SavingQuestionsPath{ get { return savingQuestionsPath; } set { savingQuestionsPath = value; } }
         public string SavingAnswersPath{ get { return savingAnswersPath; } set { savingAnswersPath = value; } }
 
         public FileCreator()
         {
-            random = new Random();
             savingQuestionsPath = $"{Environment.GetFolderPath(Environment.SpecialFolder.Desktop)}\\default_v.docx";
             savingAnswersPath = $"{Environment.GetFolderPath(Environment.SpecialFolder.Desktop)}\\default_v_ответы.docx";
+            random = new Random();
+            allExList = new List<Exercise>
+            {
+                new Exercise01(random),
+                new Exercise02(random),
+                new Exercise03(random),
+                new Exercise04(random),
+                new Exercise05(random),
+                new Exercise06(random),
+                new Exercise07(random),
+                new Exercise08(random),
+                new Exercise09(random),
+                new Exercise10(random),
+                new Exercise11(random),
+                new Exercise12(random),
+                new Exercise13(random),
+                new Exercise14(random),
+                new Exercise15(random),
+                new Exercise16(random),
+                new Exercise17(random),
+                new Exercise18(random),
+                new Exercise19(random),
+                new Exercise20(random),
+                new Exercise21(random)
+            };
         }
-        public void CreateWordDoc(ref CheckedListBox checkedEx, int varCount)
+        public void CreateWordDoc(ref CheckedListBox checkedExs, int varCount)
         {
-            List<Exercise> listEx = new List<Exercise>();
+            List<Exercise> exList = new List<Exercise>();
 
-            if (checkedEx.GetItemChecked(0))
+            foreach(int checkedIndex in checkedExs.CheckedIndices)
             {
-                listEx.Add(new Exercise01(random));
-            }
-            if (checkedEx.GetItemChecked(1))
-            {
-                listEx.Add(new Exercise02(random));
-            }
-            if (checkedEx.GetItemChecked(2))
-            {
-                listEx.Add(new Exercise03(random));
-            }
-            if (checkedEx.GetItemChecked(3))
-            {
-                listEx.Add(new Exercise04(random));
-            }
-            if (checkedEx.GetItemChecked(4))
-            {
-                listEx.Add(new Exercise05(random));
-            }
-            if (checkedEx.GetItemChecked(5))
-            {
-                listEx.Add(new Exercise06(random));
-            }
-            if (checkedEx.GetItemChecked(6))
-            {
-                listEx.Add(new Exercise07(random));
-            }
-            if (checkedEx.GetItemChecked(7))
-            {
-                listEx.Add(new Exercise08(random));
-            }
-            if (checkedEx.GetItemChecked(8))
-            {
-                listEx.Add(new Exercise09(random));
-            }
-            if (checkedEx.GetItemChecked(9))
-            {
-                listEx.Add(new Exercise10(random));
-            }
-            if (checkedEx.GetItemChecked(10))
-            {
-                listEx.Add(new Exercise11(random));
-            }
-            if (checkedEx.GetItemChecked(11))
-            {
-                listEx.Add(new Exercise12(random));
-            }
-            if (checkedEx.GetItemChecked(12))
-            {
-                listEx.Add(new Exercise13(random));
-            }
-            if (checkedEx.GetItemChecked(13))
-            {
-                listEx.Add(new Exercise14(random));
-            }
-            if (checkedEx.GetItemChecked(14))
-            {
-                listEx.Add(new Exercise15(random));
-            }
-            if (checkedEx.GetItemChecked(15))
-            {
-                listEx.Add(new Exercise16(random));
-            }
-            if (checkedEx.GetItemChecked(16))
-            {
-                listEx.Add(new Exercise17(random));
-            }
-            if (checkedEx.GetItemChecked(17))
-            {
-                listEx.Add(new Exercise18(random));
-            }
-            if (checkedEx.GetItemChecked(18))
-            {
-                listEx.Add(new Exercise19(random));
-            }
-            if (checkedEx.GetItemChecked(19))
-            {
-                listEx.Add(new Exercise20(random));
-            }
-            if (checkedEx.GetItemChecked(20))
-            {
-                listEx.Add(new Exercise21(random));
+                exList.Add(allExList[checkedIndex]);
             }
 
             Body answersBody = new Body();
-            // TODO: Здесь сохроняем доки
+            // Здесь сохроняем доки
             using (WordprocessingDocument doc = WordprocessingDocument.Create(savingQuestionsPath,
                 DocumentFormat.OpenXml.WordprocessingDocumentType.Document))
             {
@@ -126,20 +71,29 @@ namespace TV_Artemev_Shadrina_24gr
 
                 Body questionsBody = mainPart.Document.AppendChild(new Body());
 
-                // TODO: здесь генерим задачи
+                // здесь генерим задачи
                 int varNumber = 1;
                 for (int i = 0; i < varCount; i++)
                 {
                     int exNumber = 1;
-                    questionsBody.AppendChild(new Paragraph(new Run(new Text($"Вариант {varNumber}:"))));
-                    answersBody.AppendChild(new Paragraph(new Run(new Text($"Вариант {varNumber}:"))));
-                    foreach (Exercise ex in listEx)
+                    Run varRun1 = new Run(new RunProperties(new Bold()), new Text($"Вариант {varNumber}:"));
+                    Run varRun2 = new Run(new RunProperties(new Bold()), new Text($"Вариант {varNumber}:"));
+                    questionsBody.AppendChild(new Paragraph(varRun1));
+                    answersBody.AppendChild(new Paragraph(varRun2));
+                    foreach (Exercise ex in exList)
                     {
                         ex.Generate(exNumber);
                         ex.WriteQuestion(questionsBody);
                         ex.WriteAnswer(answersBody);
                         exNumber++;
                     }
+                    SectionProperties sectionProps = new SectionProperties();
+                    SectionType sectionType = new SectionType() { Val = SectionMarkValues.NextPage };
+                    sectionProps.Append(sectionType);
+                    Paragraph para = new Paragraph(new ParagraphProperties(sectionProps));
+                    questionsBody.Append(para);
+                    
+                    //questionsBody.AppendChild(new PageBreakBefore());
                     varNumber++;
                 }
             }
@@ -151,14 +105,6 @@ namespace TV_Artemev_Shadrina_24gr
                 mainPart.Document = new Document(answersBody);
             }
             Console.WriteLine("Ответы сохранены!");
-        }
-        private void AddSubSupElement(XMLMath.OfficeMath formula, string elem, string sub, string sup)
-        {
-            XMLMath.SubSuperscript ss_script = new XMLMath.SubSuperscript();
-            ss_script.Base = new XMLMath.Base(new Text(elem));
-            ss_script.SubArgument = new XMLMath.SubArgument(new Text(sub));
-            ss_script.SuperArgument = new XMLMath.SuperArgument(new Text(sup));
-            formula.AppendChild(ss_script);
         }
     }
 }
