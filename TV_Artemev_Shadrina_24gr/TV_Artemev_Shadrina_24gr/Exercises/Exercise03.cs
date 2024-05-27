@@ -56,35 +56,49 @@ namespace TV_Artemev_Shadrina_24gr
         }
         public override void WriteQuestion(Body body)
         {
-            Paragraph para = new Paragraph();
-            Run run = new Run();
+            
             if (isV27)
             {
                 Text t1 = new Text(text1);
                 Text t2 = new Text(text2);
                 XMLMath.OfficeMath formula = new XMLMath.OfficeMath();
-                XMLSpecial.AddSubElement(formula, "A", "i");
-                run.AppendChild(t1);
-                run.AppendChild(formula);
-                run.AppendChild(t2);
+                XMLMath.Run mrun = new XMLMath.Run(formula);
+                XMLMath.Paragraph mpara = new XMLMath.Paragraph(mrun);
+                XMLSpecial.AddSubElement(formula, " A", "i");
+                Run run1 = new Run(t1);
+                Run run2 = new Run(mpara);
+                Run run3 = new Run(t2);
+                Paragraph para = new Paragraph(run1, run2, run3);
+
+                body.AppendChild(para);
             }
             else
             {
 
             }
-            para.AppendChild(run);
-            body.AppendChild(para);
         }
         public override void WriteAnswer(Body body)
-        {
-            Paragraph para = new Paragraph();
-            Run run = new Run();
+        {            
             if (isV27)
             {
                 Text t1 = new Text($"{number}. ");
                 XMLMath.OfficeMath formula1 = new XMLMath.OfficeMath();
+                XMLMath.Run mrun1 = new XMLMath.Run(formula1);
+                XMLMath.Paragraph mpara1 = new XMLMath.Paragraph(mrun1);
+                Run run1 = new Run(mpara1);
+                Paragraph para1 = new Paragraph(run1);
+
                 XMLMath.OfficeMath formula2 = new XMLMath.OfficeMath();
+                XMLMath.Run mrun2 = new XMLMath.Run(formula2);
+                XMLMath.Paragraph mpara2 = new XMLMath.Paragraph(mrun2);
+                Run run2 = new Run(mpara2);
+                Paragraph para2 = new Paragraph(run2);
+
                 XMLMath.OfficeMath formula3 = new XMLMath.OfficeMath();
+                XMLMath.Run mrun3 = new XMLMath.Run(formula3);
+                XMLMath.Paragraph mpara3 = new XMLMath.Paragraph(mrun3);
+                Run run3 = new Run(mpara3);
+                Paragraph para3 = new Paragraph(run3);
                 switch (n1)
                 {
                     case 4:
@@ -116,10 +130,10 @@ namespace TV_Artemev_Shadrina_24gr
                         XMLSpecial.AddSubElement(formula2, "¬A", "4");
 
                         formula3.AppendChild(new XMLMath.Text("C = 1 - "));
-                        XMLSpecial.AddSubElement(formula1, "¬A", "1");
-                        XMLSpecial.AddSubElement(formula1, "¬A", "2");
-                        XMLSpecial.AddSubElement(formula1, "¬A", "3");
-                        XMLSpecial.AddSubElement(formula1, "¬A", "4");
+                        XMLSpecial.AddSubElement(formula3, "¬A", "1");
+                        XMLSpecial.AddSubElement(formula3, "¬A", "2");
+                        XMLSpecial.AddSubElement(formula3, "¬A", "3");
+                        XMLSpecial.AddSubElement(formula3, "¬A", "4");
                         break;
                     case 3:
                         formula1.AppendChild(new XMLMath.Text("A = "));
@@ -141,9 +155,9 @@ namespace TV_Artemev_Shadrina_24gr
                         XMLSpecial.AddSubElement(formula2, "¬A", "3");
 
                         formula3.AppendChild(new XMLMath.Text("C = 1 - "));
-                        XMLSpecial.AddSubElement(formula1, "¬A", "1");
-                        XMLSpecial.AddSubElement(formula1, "¬A", "2");
-                        XMLSpecial.AddSubElement(formula1, "¬A", "3");
+                        XMLSpecial.AddSubElement(formula3, "¬A", "1");
+                        XMLSpecial.AddSubElement(formula3, "¬A", "2");
+                        XMLSpecial.AddSubElement(formula3, "¬A", "3");
                         break;
                     case 2:
                         formula1.AppendChild(new XMLMath.Text("A = "));
@@ -158,23 +172,23 @@ namespace TV_Artemev_Shadrina_24gr
                         XMLSpecial.AddSubElement(formula2, "¬A", "2");
 
                         formula3.AppendChild(new XMLMath.Text("C = 1 - "));
-                        XMLSpecial.AddSubElement(formula1, "¬A", "1");
-                        XMLSpecial.AddSubElement(formula1, "¬A", "2");
+                        XMLSpecial.AddSubElement(formula3, "¬A", "1");
+                        XMLSpecial.AddSubElement(formula3, "¬A", "2");
                         break;
                 }
-                run.AppendChild(t1);
-                run.AppendChild(formula1);
-                run.AppendChild(formula2);
-                run.AppendChild(formula3);
+                body.AppendChild(new Paragraph(new Run(t1)));
+                body.AppendChild(para1);
+                body.AppendChild(para2);
+                body.AppendChild(para3);
+
             }
             else
             {
                 Text t1 = new Text($"{number}. ");
 
-                run.AppendChild(t1);
+                //run.AppendChild(t1);
             }
-            para.AppendChild(run);
-            body.AppendChild(para);
+            //para.AppendChild(run);
         }
     }
 }
