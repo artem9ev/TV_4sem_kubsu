@@ -71,6 +71,37 @@ namespace TV_Artemev_Shadrina_24gr
 
                 Body questionsBody = mainPart.Document.AppendChild(new Body());
 
+/*                // Создание экземпляра класса NumberingDefinitionsPart
+                NumberingDefinitionsPart numberingPart = mainPart.AddNewPart<NumberingDefinitionsPart>("numbering");
+
+                // Создание определения абстрактного номера
+                NumberingInstance numberingInstance = new NumberingInstance() { NumberID = 1 };
+                AbstractNum abstractNum = new AbstractNum() { AbstractNumberId = 0 };
+                Level level = new Level() { 
+                    LevelIndex = 0, 
+                    StartNumberingValue = new StartNumberingValue() { Val = 1 }, 
+                    NumberingFormat = new NumberingFormat() { Val = NumberFormatValues.Decimal } };
+                abstractNum.Append(level);
+
+                numberingInstance.AppendChild(new LevelOverride(new StartOverrideNumberingValue() { Val = 1 }) { LevelIndex = 0 });
+
+                // Добавление определения абстрактного номера в часть документа
+                numberingPart.Numbering = new Numbering();
+                numberingPart.Numbering.Append(abstractNum);
+                numberingPart.Numbering.Append(numberingInstance);
+
+
+                for (int i = 1; i <= 3; i++)
+                {
+                    Paragraph paragraph = new Paragraph(
+                        new ParagraphProperties(
+                            new NumberingProperties(
+                                new NumberingLevelReference() { Val = 0 }, 
+                                new NumberingId() { Val = i })), 
+                        new Run(new Text($"Элемент {i}")));
+                    answersBody.AppendChild(paragraph);
+                }*/
+
                 // здесь генерим задачи
                 int varNumber = 1;
                 for (int i = 0; i < varCount; i++)
@@ -80,6 +111,7 @@ namespace TV_Artemev_Shadrina_24gr
                     Run varRun2 = new Run(new RunProperties(new Bold()), new Text($"Вариант {varNumber}:"));
                     questionsBody.AppendChild(new Paragraph(varRun1));
                     answersBody.AppendChild(new Paragraph(varRun2));
+                    Console.WriteLine($"Вариант: {varNumber}");
                     foreach (Exercise ex in exList)
                     {
                         ex.Generate(exNumber);

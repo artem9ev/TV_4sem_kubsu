@@ -74,7 +74,7 @@ namespace TV_Artemev_Shadrina_24gr
         {
             Paragraph para = new Paragraph();
             Run run = new Run();
-            Text t = new Text($"{number}. a) {answer1};    б) {answer2};");
+            Text t = new Text($"{number}. a) {answer1}; б) {answer2};");
             run.AppendChild(t);
             para.AppendChild(run);
             body.AppendChild(para);

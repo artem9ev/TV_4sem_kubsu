@@ -16,8 +16,8 @@ namespace TV_Artemev_Shadrina_24gr
         private string text2;
         private int number;
 
-        private float answer1, answer2;
         private int n1;
+        private int v28answer;
         private bool isV27 = false;
         public Exercise03(Random rand) : base(rand)
         {
@@ -35,11 +35,24 @@ namespace TV_Artemev_Shadrina_24gr
         }
         protected override void v28()
         {
-
-            text1 = $"{number}. Опыт состоит в бросании двух монет. Рассматриваются следующие события: A — появление герба на первой монете; " +
-                $"D — появление решки на второй монете; E — появление двух гербов. Определите, каким событиям данного списка " +
-                $"равносильны следующие события: а) D∩E; б) A∪E.";
-
+            isV27 = false;
+            bool third, second, first = rand.Next(0, 2) == 0; // true => решка
+            if (first) // если первая монета - решка
+            {
+                third = true;
+                second = rand.Next(0, 2) == 0; // true => решка
+                v28answer = second ? 4 : 3;
+            }
+            else
+            {
+                second = false;
+                third = rand.Next(0, 2) == 0; // true => решка
+                v28answer = third ? 2 : 1;
+            }
+            text1 = $"{number}. Опыт состоит в бросании двух монет. Рассматриваются следующие события: A — появление " +
+                $"{(first ? "решки" : "герба")} на первой монете; D — появление {(second ? "решки" : "герба")} на второй монете; " +
+                $"E — появление двух {(third ? "решек" : "гербов")}. Определите, каким событиям данного списка " +
+                $"равносильны следующие события: а) D∩E; б) A∪ E.";
         }
 
         public override void Generate(int number)
@@ -74,7 +87,12 @@ namespace TV_Artemev_Shadrina_24gr
             }
             else
             {
+                Text t1 = new Text(text1);
 
+                Run run1 = new Run(t1);
+                Paragraph para = new Paragraph(run1);
+
+                body.AppendChild(para);
             }
         }
         public override void WriteAnswer(Body body)
@@ -82,113 +100,121 @@ namespace TV_Artemev_Shadrina_24gr
             if (isV27)
             {
                 Text t1 = new Text($"{number}. ");
-                XMLMath.OfficeMath formula1 = new XMLMath.OfficeMath();
-                XMLMath.Run mrun1 = new XMLMath.Run(formula1);
-                XMLMath.Paragraph mpara1 = new XMLMath.Paragraph(mrun1);
-                Run run1 = new Run(mpara1);
-                Paragraph para1 = new Paragraph(run1);
-
-                XMLMath.OfficeMath formula2 = new XMLMath.OfficeMath();
-                XMLMath.Run mrun2 = new XMLMath.Run(formula2);
-                XMLMath.Paragraph mpara2 = new XMLMath.Paragraph(mrun2);
-                Run run2 = new Run(mpara2);
-                Paragraph para2 = new Paragraph(run2);
-
-                XMLMath.OfficeMath formula3 = new XMLMath.OfficeMath();
-                XMLMath.Run mrun3 = new XMLMath.Run(formula3);
-                XMLMath.Paragraph mpara3 = new XMLMath.Paragraph(mrun3);
-                Run run3 = new Run(mpara3);
-                Paragraph para3 = new Paragraph(run3);
+                XMLMath.OfficeMath formula = new XMLMath.OfficeMath();
+                XMLMath.Run mrun = new XMLMath.Run(formula);
+                XMLMath.Paragraph mpara = new XMLMath.Paragraph(mrun);
+                Run run = new Run(mpara);
+                
                 switch (n1)
-                {
+                { 
                     case 4:
-                        formula1.AppendChild(new XMLMath.Text("A = "));
-                        XMLSpecial.AddSubElement(formula1, "¬A", "1");
-                        XMLSpecial.AddSubElement(formula1, "¬A", "2");
-                        XMLSpecial.AddSubElement(formula1, "¬A", "3");
-                        XMLSpecial.AddSubElement(formula1, "¬A", "4");
+                        formula.AppendChild(new XMLMath.Text("A = "));
+                        XMLSpecial.AddSubElement(formula, "¬A", "1");
+                        XMLSpecial.AddSubElement(formula, "¬A", "2");
+                        XMLSpecial.AddSubElement(formula, "¬A", "3");
+                        XMLSpecial.AddSubElement(formula, "¬A", "4");
 
-                        formula2.AppendChild(new XMLMath.Text("B = "));
-                        XMLSpecial.AddSubElement(formula2, "¬A", "1");
-                        XMLSpecial.AddSubElement(formula2, "A", "2");
-                        XMLSpecial.AddSubElement(formula2, "A", "3");
-                        XMLSpecial.AddSubElement(formula2, "A", "4");
-                        formula2.AppendChild(new XMLMath.Text("+"));
-                        XMLSpecial.AddSubElement(formula2, "A", "1");
-                        XMLSpecial.AddSubElement(formula2, "¬A", "2");
-                        XMLSpecial.AddSubElement(formula2, "A", "3");
-                        XMLSpecial.AddSubElement(formula2, "A", "4");
-                        formula2.AppendChild(new XMLMath.Text("+"));
-                        XMLSpecial.AddSubElement(formula2, "A", "1");
-                        XMLSpecial.AddSubElement(formula2, "A", "2");
-                        XMLSpecial.AddSubElement(formula2, "¬A", "3");
-                        XMLSpecial.AddSubElement(formula2, "A", "4");
-                        formula2.AppendChild(new XMLMath.Text("+"));
-                        XMLSpecial.AddSubElement(formula2, "A", "1");
-                        XMLSpecial.AddSubElement(formula2, "A", "2");
-                        XMLSpecial.AddSubElement(formula2, "A", "3");
-                        XMLSpecial.AddSubElement(formula2, "¬A", "4");
+                        formula.AppendChild(new CarriageReturn());
+                        formula.AppendChild(new XMLMath.Text("B = "));
+                        XMLSpecial.AddSubElement(formula, "¬A", "1");
+                        XMLSpecial.AddSubElement(formula, "A", "2");
+                        XMLSpecial.AddSubElement(formula, "A", "3");
+                        XMLSpecial.AddSubElement(formula, "A", "4");
+                        formula.AppendChild(new XMLMath.Text("+"));
+                        XMLSpecial.AddSubElement(formula, "A", "1");
+                        XMLSpecial.AddSubElement(formula, "¬A", "2");
+                        XMLSpecial.AddSubElement(formula, "A", "3");
+                        XMLSpecial.AddSubElement(formula, "A", "4");
+                        formula.AppendChild(new XMLMath.Text("+"));
+                        XMLSpecial.AddSubElement(formula, "A", "1");
+                        XMLSpecial.AddSubElement(formula, "A", "2");
+                        XMLSpecial.AddSubElement(formula, "¬A", "3");
+                        XMLSpecial.AddSubElement(formula, "A", "4");
+                        formula.AppendChild(new XMLMath.Text("+"));
+                        XMLSpecial.AddSubElement(formula, "A", "1");
+                        XMLSpecial.AddSubElement(formula, "A", "2");
+                        XMLSpecial.AddSubElement(formula, "A", "3");
+                        XMLSpecial.AddSubElement(formula, "¬A", "4");
 
-                        formula3.AppendChild(new XMLMath.Text("C = 1 - "));
-                        XMLSpecial.AddSubElement(formula3, "¬A", "1");
-                        XMLSpecial.AddSubElement(formula3, "¬A", "2");
-                        XMLSpecial.AddSubElement(formula3, "¬A", "3");
-                        XMLSpecial.AddSubElement(formula3, "¬A", "4");
+                        formula.AppendChild(new CarriageReturn());
+                        formula.AppendChild(new XMLMath.Text("C = 1 - "));
+                        XMLSpecial.AddSubElement(formula, "¬A", "1");
+                        XMLSpecial.AddSubElement(formula, "¬A", "2");
+                        XMLSpecial.AddSubElement(formula, "¬A", "3");
+                        XMLSpecial.AddSubElement(formula, "¬A", "4");
                         break;
                     case 3:
-                        formula1.AppendChild(new XMLMath.Text("A = "));
-                        XMLSpecial.AddSubElement(formula1, "¬A", "1");
-                        XMLSpecial.AddSubElement(formula1, "¬A", "2");
-                        XMLSpecial.AddSubElement(formula1, "¬A", "3");
+                        formula.AppendChild(new XMLMath.Text("A = "));
+                        XMLSpecial.AddSubElement(formula, "¬A", "1");
+                        XMLSpecial.AddSubElement(formula, "¬A", "2");
+                        XMLSpecial.AddSubElement(formula, "¬A", "3");
 
-                        formula2.AppendChild(new XMLMath.Text("B = "));
-                        XMLSpecial.AddSubElement(formula2, "¬A", "1");
-                        XMLSpecial.AddSubElement(formula2, "A", "2");
-                        XMLSpecial.AddSubElement(formula2, "A", "3");
-                        formula2.AppendChild(new XMLMath.Text("+"));
-                        XMLSpecial.AddSubElement(formula2, "A", "1");
-                        XMLSpecial.AddSubElement(formula2, "¬A", "2");
-                        XMLSpecial.AddSubElement(formula2, "A", "3");
-                        formula2.AppendChild(new XMLMath.Text("+"));
-                        XMLSpecial.AddSubElement(formula2, "A", "1");
-                        XMLSpecial.AddSubElement(formula2, "A", "2");
-                        XMLSpecial.AddSubElement(formula2, "¬A", "3");
+                        formula.AppendChild(new CarriageReturn());
 
-                        formula3.AppendChild(new XMLMath.Text("C = 1 - "));
-                        XMLSpecial.AddSubElement(formula3, "¬A", "1");
-                        XMLSpecial.AddSubElement(formula3, "¬A", "2");
-                        XMLSpecial.AddSubElement(formula3, "¬A", "3");
+                        formula.AppendChild(new XMLMath.Text("B = "));
+                        XMLSpecial.AddSubElement(formula, "¬A", "1");
+                        XMLSpecial.AddSubElement(formula, "A", "2");
+                        XMLSpecial.AddSubElement(formula, "A", "3");
+                        formula.AppendChild(new XMLMath.Text("+"));
+                        XMLSpecial.AddSubElement(formula, "A", "1");
+                        XMLSpecial.AddSubElement(formula, "¬A", "2");
+                        XMLSpecial.AddSubElement(formula, "A", "3");
+                        formula.AppendChild(new XMLMath.Text("+"));
+                        XMLSpecial.AddSubElement(formula, "A", "1");
+                        XMLSpecial.AddSubElement(formula, "A", "2");
+                        XMLSpecial.AddSubElement(formula, "¬A", "3");
+
+                        formula.AppendChild(new CarriageReturn());
+
+                        formula.AppendChild(new XMLMath.Text("C = 1 - "));
+                        XMLSpecial.AddSubElement(formula, "¬A", "1");
+                        XMLSpecial.AddSubElement(formula, "¬A", "2");
+                        XMLSpecial.AddSubElement(formula, "¬A", "3");
                         break;
                     case 2:
-                        formula1.AppendChild(new XMLMath.Text("A = "));
-                        XMLSpecial.AddSubElement(formula1, "¬A", "1");
-                        XMLSpecial.AddSubElement(formula1, "¬A", "2");
+                        formula.AppendChild(new XMLMath.Text("A = "));
+                        XMLSpecial.AddSubElement(formula, "¬A", "1");
+                        XMLSpecial.AddSubElement(formula, "¬A", "2");
 
-                        formula2.AppendChild(new XMLMath.Text("B = "));
-                        XMLSpecial.AddSubElement(formula2, "¬A", "1");
-                        XMLSpecial.AddSubElement(formula2, "A", "2");
-                        formula2.AppendChild(new XMLMath.Text("+"));
-                        XMLSpecial.AddSubElement(formula2, "A", "1");
-                        XMLSpecial.AddSubElement(formula2, "¬A", "2");
+                        formula.AppendChild(new CarriageReturn());
 
-                        formula3.AppendChild(new XMLMath.Text("C = 1 - "));
-                        XMLSpecial.AddSubElement(formula3, "¬A", "1");
-                        XMLSpecial.AddSubElement(formula3, "¬A", "2");
+                        formula.AppendChild(new XMLMath.Text("B = "));
+                        XMLSpecial.AddSubElement(formula, "¬A", "1");
+                        XMLSpecial.AddSubElement(formula, "A", "2");
+                        formula.AppendChild(new XMLMath.Text("+"));
+                        XMLSpecial.AddSubElement(formula, "A", "1");
+                        XMLSpecial.AddSubElement(formula, "¬A", "2");
+
+                        formula.AppendChild(new CarriageReturn());
+
+                        formula.AppendChild(new XMLMath.Text("C = 1 - "));
+                        XMLSpecial.AddSubElement(formula, "¬A", "1");
+                        XMLSpecial.AddSubElement(formula, "¬A", "2");
                         break;
                 }
-                body.AppendChild(new Paragraph(new Run(t1)));
-                body.AppendChild(para1);
-                body.AppendChild(para2);
-                body.AppendChild(para3);
-
+                body.AppendChild(new Paragraph(new Run(t1), run));
             }
-            else
+            else // v28
             {
                 Text t1 = new Text($"{number}. ");
-
-                //run.AppendChild(t1);
+                Text t2 = new Text();
+                switch (v28answer)
+                {
+                    case 1:
+                        t2.Text = "а) E; б) A";
+                        break;
+                    case 3:
+                        t2.Text = "а) ⊘  ; б) A";
+                        break;
+                    case 2:
+                        t2.Text = "а) ⊘  ; б) A";
+                        break;
+                    case 4:
+                        t2.Text = "а) E; б) A";
+                        break;
+                }
+                body.AppendChild(new Paragraph(new Run(t1, t2)));
             }
-            //para.AppendChild(run);
         }
     }
 }

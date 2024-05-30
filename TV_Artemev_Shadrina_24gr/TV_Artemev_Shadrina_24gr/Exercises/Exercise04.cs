@@ -15,39 +15,32 @@ namespace TV_Artemev_Shadrina_24gr
         private string text;
         private int number;
 
-        private float answer1, answer2;
+        private double answer1, answer2, answer3;
         public Exercise04(Random rand) : base(rand)
         {
 
         }
         protected override void v27()
         {
-            int min = 2;
-            int max = 5;
-            int numRyab, numYabl, numVish;
-            numRyab = rand.Next(min, max);
-            numYabl = rand.Next(min, max);
-            numVish = numRyab;
-            text = $"{number}. Садовод решил посадить вдоль дорожки к дому в ряд {numRyab} рябины, {numYabl} яблони и {numVish} вишни. " +
-                $"Он подготовил саженцы и выкопал ямы для посадки. Пока садовод отдыхал, его племянник, решив помочь дяде, " +
-                $"посадил деревца, не зная нужной последовательности. Какова вероятность, что: а) посадка окажется точно такой, " +
-                $"какой ее задумал дядя; б) на своих местах окажутся только яблони?";
-            float fact = TMath.Fact(numRyab) * TMath.Fact(numYabl) * TMath.Fact(numVish);
-            answer1 = fact * fact / TMath.Fact(numRyab + numYabl + numVish);
-            answer2 = answer1;
+            double pB = rand.Next(1, 6) * 0.05d + 0.5d;
+            double pL = rand.Next(1, 6) * 0.05d + 0.7d;
+            double qB = 1 - pB;
+            double qL = 1 - pL;
+            answer1 = qB * qL;
+            answer2 = pB * qL + pL * qB;
+            answer3 = pB * qL;
+            text = $"{number}. Леночка вечером читает журнал «Бурда» с вероятностью {pB}, а журнал «Лиза» — с вероятностью {pL}. " +
+                $"Какова вероятность, что сегодня вечером: а) Леночка вообще не читала эти журналы; " +
+                $"б) читала, по крайней мере, один из них; в) читала только журнал «Бурда»?";
+
         }
         protected override void v28()
         {
-            int n0 = rand.Next(6, 10);
-            int chernik1 = n0 - 4;
-            int chernik2 = rand.Next(4, 6);
-            int cgush = n0 - chernik2;
-            text = $"{number}. В киоске продаются стаканчики мороженого разных видов: шоколадное, пломбир, а также с наполнителями " +
-                $"из карамели, вареной сгущенки, черники. Студент для себя и своих друзей покупает наугад {n0} стаканчиков мороженого. " +
-                $"Какова вероятность, что он купил: а) 2 пломбира, 2 шоколадных и {chernik1} с черникой; " +
-                $"б) {chernik2} стаканчика с черничным наполнителем и {cgush} с вареной сгущенкой?";
-            answer1 = 4f * chernik1 / 125f;
-            answer2 = chernik2 * cgush / 25f;
+            
+            text = $"{number}. У бабы Глаши есть куры простых и редких пород. Вероятность снести яйцо для курицы простой породы равна 0,6, " +
+                $"а редкой — 0,2. Сегодня утром баба Глаша вынесла из курятника 5 яиц. Какова вероятность, " +
+                $"что большинство яиц снесены курами редких пород?";
+            
         }
 
         public override void Generate(int number)
@@ -75,7 +68,7 @@ namespace TV_Artemev_Shadrina_24gr
         {
             Paragraph para = new Paragraph();
             Run run = new Run();
-            Text t = new Text($"{number}. a) {answer1};    б) {answer2};");
+            Text t = new Text($"{number}. a) {answer1}; б) {answer2}; в) {answer3}");
             run.AppendChild(t);
             para.AppendChild(run);
             body.AppendChild(para);
