@@ -15,39 +15,37 @@ namespace TV_Artemev_Shadrina_24gr
         private string text;
         private int number;
 
-        private float answer1, answer2;
+        private string answer;
         public Exercise08(Random rand) : base(rand)
         {
 
         }
         protected override void v27()
         {
-            int min = 2;
-            int max = 5;
-            int numRyab, numYabl, numVish;
-            numRyab = rand.Next(min, max);
-            numYabl = rand.Next(min, max);
-            numVish = numRyab;
-            text = $"{number}. Садовод решил посадить вдоль дорожки к дому в ряд {numRyab} рябины, {numYabl} яблони и {numVish} вишни. " +
-                $"Он подготовил саженцы и выкопал ямы для посадки. Пока садовод отдыхал, его племянник, решив помочь дяде, " +
-                $"посадил деревца, не зная нужной последовательности. Какова вероятность, что: а) посадка окажется точно такой, " +
-                $"какой ее задумал дядя; б) на своих местах окажутся только яблони?";
-            float fact = TMath.Fact(numRyab) * TMath.Fact(numYabl) * TMath.Fact(numVish);
-            answer1 = fact * fact / TMath.Fact(numRyab + numYabl + numVish);
-            answer2 = answer1;
+            double pA = rand.Next(0, 5) * 0.05d + 0.4d;
+            double pB = 1 - pA;
+            double pBC = rand.Next(0, 4) * 0.02d + 0.78d;
+            double pAC = 1 - pBC;
+            text = $"{number}. Мультинациональная компания планирует выпустить на рынок новый вид товара. " +
+                $"Генеральный директор предполагает, что вероятность высокого спроса на этот товар составляет {pA}, " +
+                $"вероятность низкого спроса — {pB}. Было проведено маркетинговое исследование, которое предсказало плохой сбыт. " +
+                $"Однако известно, что подобные исследования дают правильный прогноз не всегда, а лишь в {pBC}% случаев. " +
+                $"Каким образом исследование повлияло на вероятности хорошего и плохого сбыта?";
+            double ans1 = pAC * pA / (pA * pAC + pB * pBC);
+            double ans2 = pBC * pB / (pA * pAC + pB * pBC);
+            answer = $"pCA = {ans1}; pCB = {ans2}";
         }
         protected override void v28()
         {
-            int n0 = rand.Next(6, 10);
-            int chernik1 = n0 - 4;
-            int chernik2 = rand.Next(4, 6);
-            int cgush = n0 - chernik2;
-            text = $"{number}. В киоске продаются стаканчики мороженого разных видов: шоколадное, пломбир, а также с наполнителями " +
-                $"из карамели, вареной сгущенки, черники. Студент для себя и своих друзей покупает наугад {n0} стаканчиков мороженого. " +
-                $"Какова вероятность, что он купил: а) 2 пломбира, 2 шоколадных и {chernik1} с черникой; " +
-                $"б) {chernik2} стаканчика с черничным наполнителем и {cgush} с вареной сгущенкой?";
-            answer1 = 4f * chernik1 / 125f;
-            answer2 = chernik2 * cgush / 25f;
+            double n = rand.Next(0, 3) * 10d + 30d;
+            double simply = rand.Next(0, 4) + 5d;
+            double difficult = n - simply;
+            text = $"{number}. На экзамене студентам предлагается {n} билетов, {simply} из которых легкие, а {difficult} — трудные. " +
+                $"Два студента по очереди тянут билеты — сначала первый, затем второй. " +
+                $"Второму повезло — достался легкий билет. Какова вероятность того, что и первый вытянул легкий билет?";
+            double ans1 = simply * (simply - 1) / n / n - 1;
+            double ans2 = simply * (simply - 1) / n / n - 1 + difficult * simply / n / n - 1;
+            answer = (ans1 / ans2).ToString();
         }
 
         public override void Generate(int number)
@@ -75,7 +73,7 @@ namespace TV_Artemev_Shadrina_24gr
         {
             Paragraph para = new Paragraph();
             Run run = new Run();
-            Text t = new Text($"{number}. a) {answer1};    б) {answer2};");
+            Text t = new Text($"{number}. {answer};");
             run.AppendChild(t);
             para.AppendChild(run);
             body.AppendChild(para);

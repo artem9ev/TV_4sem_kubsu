@@ -15,39 +15,32 @@ namespace TV_Artemev_Shadrina_24gr
         private string text;
         private int number;
 
-        private float answer1, answer2;
+        private double answer;
         public Exercise05(Random rand) : base(rand)
         {
 
         }
         protected override void v27()
         {
-            int min = 2;
-            int max = 5;
-            int numRyab, numYabl, numVish;
-            numRyab = rand.Next(min, max);
-            numYabl = rand.Next(min, max);
-            numVish = numRyab;
-            text = $"{number}. Садовод решил посадить вдоль дорожки к дому в ряд {numRyab} рябины, {numYabl} яблони и {numVish} вишни. " +
-                $"Он подготовил саженцы и выкопал ямы для посадки. Пока садовод отдыхал, его племянник, решив помочь дяде, " +
-                $"посадил деревца, не зная нужной последовательности. Какова вероятность, что: а) посадка окажется точно такой, " +
-                $"какой ее задумал дядя; б) на своих местах окажутся только яблони?";
-            float fact = TMath.Fact(numRyab) * TMath.Fact(numYabl) * TMath.Fact(numVish);
-            answer1 = fact * fact / TMath.Fact(numRyab + numYabl + numVish);
-            answer2 = answer1;
+            double pPr = rand.Next(0, 5) * 0.05d + 0.5d;
+            double pRed = rand.Next(0, 5) * 0.05d + 0.1d;
+            int n = rand.Next(5, 8);
+            int nRed = n / 2 + 1;
+            text = $"{number}. У бабы Глаши есть куры простых и редких пород. Вероятность снести яйцо для курицы простой породы " +
+                $"равна {pPr}, а редкой — {pRed}. Сегодня утром баба Глаша вынесла из курятника {n} яиц. Какова вероятность, " +
+                $"что большинство яиц снесены курами редких пород?";
+            answer = Math.Pow(pRed, pRed) * Math.Pow(pPr, (n - nRed));
         }
         protected override void v28()
         {
-            int n0 = rand.Next(6, 10);
-            int chernik1 = n0 - 4;
-            int chernik2 = rand.Next(4, 6);
-            int cgush = n0 - chernik2;
-            text = $"{number}. В киоске продаются стаканчики мороженого разных видов: шоколадное, пломбир, а также с наполнителями " +
-                $"из карамели, вареной сгущенки, черники. Студент для себя и своих друзей покупает наугад {n0} стаканчиков мороженого. " +
-                $"Какова вероятность, что он купил: а) 2 пломбира, 2 шоколадных и {chernik1} с черникой; " +
-                $"б) {chernik2} стаканчика с черничным наполнителем и {cgush} с вареной сгущенкой?";
-            answer1 = 4f * chernik1 / 125f;
-            answer2 = chernik2 * cgush / 25f;
+            double pS = rand.Next(0, 5) * 0.05d + 0.4d;
+            double pM = rand.Next(0, 5) * 0.05d + 0.5d;
+            int n = rand.Next(4, 7);
+            int nM = n / 2 + 1;
+            text = $"{number}. Саша и Миша собирают вкладыши от жевательной резинки. Мама Саши покупает ему нужную жевательную резинку " +
+                $"с вероятностью {pS}, а мама Миши — с вероятностью {pM}. Через некоторое время оказалось, что у ребят {n} новых вкладыша. " +
+                $"Какова вероятность, что большинство из них Мишины?";
+            answer = Math.Pow(pM, nM) * Math.Pow(pS, (n - nM));
         }
 
         public override void Generate(int number)
@@ -75,7 +68,7 @@ namespace TV_Artemev_Shadrina_24gr
         {
             Paragraph para = new Paragraph();
             Run run = new Run();
-            Text t = new Text($"{number}. a) {answer1};    б) {answer2};");
+            Text t = new Text($"{number}. {answer};");
             run.AppendChild(t);
             para.AppendChild(run);
             body.AppendChild(para);

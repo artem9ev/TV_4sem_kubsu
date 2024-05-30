@@ -15,39 +15,29 @@ namespace TV_Artemev_Shadrina_24gr
         private string text;
         private int number;
 
-        private float answer1, answer2;
+        private double answer;
         public Exercise06(Random rand) : base(rand)
         {
 
         }
         protected override void v27()
         {
-            int min = 2;
-            int max = 5;
-            int numRyab, numYabl, numVish;
-            numRyab = rand.Next(min, max);
-            numYabl = rand.Next(min, max);
-            numVish = numRyab;
-            text = $"{number}. Садовод решил посадить вдоль дорожки к дому в ряд {numRyab} рябины, {numYabl} яблони и {numVish} вишни. " +
-                $"Он подготовил саженцы и выкопал ямы для посадки. Пока садовод отдыхал, его племянник, решив помочь дяде, " +
-                $"посадил деревца, не зная нужной последовательности. Какова вероятность, что: а) посадка окажется точно такой, " +
-                $"какой ее задумал дядя; б) на своих местах окажутся только яблони?";
-            float fact = TMath.Fact(numRyab) * TMath.Fact(numYabl) * TMath.Fact(numVish);
-            answer1 = fact * fact / TMath.Fact(numRyab + numYabl + numVish);
-            answer2 = answer1;
+            int n1 = rand.Next(2, 5);
+            int b0 = rand.Next(n1, 6);
+            int m0 = rand.Next(3, 6);
+            int k0 = rand.Next(3, 5);
+            int n0 = b0 + m0 + k0;
+            text = $"{number}. На столе в вазе лежат {b0} конфет «Белочка», {m0} конфет «Маска», {k0} конфет «Красная шапочка». " +
+                $"Ребенок, не глядя, берет {n1} конфеты. Найти вероятность того, что все взятые конфеты — «Белочка».";
+            answer = TMath.Comb(b0, n1) /  TMath.Comb(n0, n1);
         }
-        protected override void v28()
+        protected override void v28() // ДОБАВИТЬ ДРОБНЫЙ ВЫВОД ОТВЕТА
         {
-            int n0 = rand.Next(6, 10);
-            int chernik1 = n0 - 4;
-            int chernik2 = rand.Next(4, 6);
-            int cgush = n0 - chernik2;
-            text = $"{number}. В киоске продаются стаканчики мороженого разных видов: шоколадное, пломбир, а также с наполнителями " +
-                $"из карамели, вареной сгущенки, черники. Студент для себя и своих друзей покупает наугад {n0} стаканчиков мороженого. " +
-                $"Какова вероятность, что он купил: а) 2 пломбира, 2 шоколадных и {chernik1} с черникой; " +
-                $"б) {chernik2} стаканчика с черничным наполнителем и {cgush} с вареной сгущенкой?";
-            answer1 = 4f * chernik1 / 125f;
-            answer2 = chernik2 * cgush / 25f;
+            double n0 = rand.Next(3, 6);
+            text = $"{number}. Прибор состоит из {n0} узлов, и если один из них выходит из строя, прибор прекращает работу. " +
+                $"Последовательная замена каждого узла новым производится до тех пор, пока прибор не начнет работать. " +
+                $"Какова вероятность того, что придется заменить 2 узла?";
+            answer = 2 / n0 / n0;
         }
 
         public override void Generate(int number)
@@ -75,7 +65,7 @@ namespace TV_Artemev_Shadrina_24gr
         {
             Paragraph para = new Paragraph();
             Run run = new Run();
-            Text t = new Text($"{number}. a) {answer1};    б) {answer2};");
+            Text t = new Text($"{number}. {answer};");
             run.AppendChild(t);
             para.AppendChild(run);
             body.AppendChild(para);

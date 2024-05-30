@@ -15,39 +15,38 @@ namespace TV_Artemev_Shadrina_24gr
         private string text;
         private int number;
 
-        private float answer1, answer2;
+        private double answer;
         public Exercise07(Random rand) : base(rand)
         {
 
         }
         protected override void v27()
         {
-            int min = 2;
-            int max = 5;
-            int numRyab, numYabl, numVish;
-            numRyab = rand.Next(min, max);
-            numYabl = rand.Next(min, max);
-            numVish = numRyab;
-            text = $"{number}. Садовод решил посадить вдоль дорожки к дому в ряд {numRyab} рябины, {numYabl} яблони и {numVish} вишни. " +
-                $"Он подготовил саженцы и выкопал ямы для посадки. Пока садовод отдыхал, его племянник, решив помочь дяде, " +
-                $"посадил деревца, не зная нужной последовательности. Какова вероятность, что: а) посадка окажется точно такой, " +
-                $"какой ее задумал дядя; б) на своих местах окажутся только яблони?";
-            float fact = TMath.Fact(numRyab) * TMath.Fact(numYabl) * TMath.Fact(numVish);
-            answer1 = fact * fact / TMath.Fact(numRyab + numYabl + numVish);
-            answer2 = answer1;
+            double n0 = rand.Next(0, 3) * 10 + 50;
+            double n0SV = rand.Next(0, 2) * 10 + 30;
+            double n0SS = n0 - n0SV;
+            double n1SS = n0SS - 5;
+            double n1SV = n0SV - 6;
+            text = $"{number}. Для приема зачета преподаватель подготовил {n0} задач: {n0SS} — на тему " +
+                $"«Случайные события» и {n0SV} — на тему «Случайные величины». Для сдачи зачета студент должен " +
+                $"решить первую случайным образом доставшуюся задачу. Какова вероятность для студента сдать зачет, " +
+                $"если он знает, как решить {n1SS} задач на первую тему и {n1SV} задач — на вторую?";
+            answer = n0SS * n1SS / n0 / n0SS + n0SV * n1SV / n0 / n0SV;
         }
         protected override void v28()
         {
-            int n0 = rand.Next(6, 10);
-            int chernik1 = n0 - 4;
-            int chernik2 = rand.Next(4, 6);
-            int cgush = n0 - chernik2;
-            text = $"{number}. В киоске продаются стаканчики мороженого разных видов: шоколадное, пломбир, а также с наполнителями " +
-                $"из карамели, вареной сгущенки, черники. Студент для себя и своих друзей покупает наугад {n0} стаканчиков мороженого. " +
-                $"Какова вероятность, что он купил: а) 2 пломбира, 2 шоколадных и {chernik1} с черникой; " +
-                $"б) {chernik2} стаканчика с черничным наполнителем и {cgush} с вареной сгущенкой?";
-            answer1 = 4f * chernik1 / 125f;
-            answer2 = chernik2 * cgush / 25f;
+            double h = 1d / 3d;
+            double white1 = rand.Next(1, 5);
+            double white2 = rand.Next(1, 5);
+            double white3 = rand.Next(1, 5);
+            double n1 = 1d + white1;
+            double n2 = 2d + white2;
+            double n3 = 3d + white3;
+            text = $"{number}. В трех одинаковых по виду ящиках сидят мыши. В первом — {white1} {(white1 > 1 ? "белая" : "белые")} и одна серая, во " +
+                $"втором — {white2} {(white2 > 1 ? "белая" : "белые")} и две серые, " +
+                $"в третьем — {white3} {(white3 > 1 ? "белая" : "белые")} и три серые. Какова вероятность того, " +
+                $"что из наугад выбранного ящика будет извлечена белая мышь?";
+            answer = h * (white1 / n1 + white2 / n2 + white3 / n3);
         }
 
         public override void Generate(int number)
@@ -75,7 +74,7 @@ namespace TV_Artemev_Shadrina_24gr
         {
             Paragraph para = new Paragraph();
             Run run = new Run();
-            Text t = new Text($"{number}. a) {answer1};    б) {answer2};");
+            Text t = new Text($"{number}. {answer};");
             run.AppendChild(t);
             para.AppendChild(run);
             body.AppendChild(para);

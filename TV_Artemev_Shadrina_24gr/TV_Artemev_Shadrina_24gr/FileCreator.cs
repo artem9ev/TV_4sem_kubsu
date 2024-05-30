@@ -119,13 +119,14 @@ namespace TV_Artemev_Shadrina_24gr
                         ex.WriteAnswer(answersBody);
                         exNumber++;
                     }
-                    SectionProperties sectionProps = new SectionProperties();
-                    SectionType sectionType = new SectionType() { Val = SectionMarkValues.NextPage };
-                    sectionProps.Append(sectionType);
-                    Paragraph para = new Paragraph(new ParagraphProperties(sectionProps));
-                    questionsBody.Append(para);
-                    
-                    //questionsBody.AppendChild(new PageBreakBefore());
+                    if (i + 1 < varCount)
+                    {
+                        SectionProperties sectionProps = new SectionProperties();
+                        SectionType sectionType = new SectionType() { Val = SectionMarkValues.NextPage };
+                        sectionProps.Append(sectionType);
+                        Paragraph para = new Paragraph(new ParagraphProperties(sectionProps));
+                        questionsBody.Append(para);
+                    }
                     varNumber++;
                 }
             }
