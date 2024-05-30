@@ -71,36 +71,72 @@ namespace TV_Artemev_Shadrina_24gr
 
                 Body questionsBody = mainPart.Document.AppendChild(new Body());
 
-/*                // Создание экземпляра класса NumberingDefinitionsPart
-                NumberingDefinitionsPart numberingPart = mainPart.AddNewPart<NumberingDefinitionsPart>("numbering");
+                /*                // Создание экземпляра класса NumberingDefinitionsPart
+                                NumberingDefinitionsPart numberingPart = mainPart.AddNewPart<NumberingDefinitionsPart>("numbering");
 
-                // Создание определения абстрактного номера
-                NumberingInstance numberingInstance = new NumberingInstance() { NumberID = 1 };
-                AbstractNum abstractNum = new AbstractNum() { AbstractNumberId = 0 };
-                Level level = new Level() { 
-                    LevelIndex = 0, 
-                    StartNumberingValue = new StartNumberingValue() { Val = 1 }, 
-                    NumberingFormat = new NumberingFormat() { Val = NumberFormatValues.Decimal } };
-                abstractNum.Append(level);
+                                // Создание определения абстрактного номера
+                                NumberingInstance numberingInstance = new NumberingInstance() { NumberID = 1 };
+                                AbstractNum abstractNum = new AbstractNum() { AbstractNumberId = 0 };
+                                Level level = new Level() { 
+                                    LevelIndex = 0, 
+                                    StartNumberingValue = new StartNumberingValue() { Val = 1 }, 
+                                    NumberingFormat = new NumberingFormat() { Val = NumberFormatValues.Decimal } };
+                                abstractNum.Append(level);
 
-                numberingInstance.AppendChild(new LevelOverride(new StartOverrideNumberingValue() { Val = 1 }) { LevelIndex = 0 });
+                                numberingInstance.AppendChild(new LevelOverride(new StartOverrideNumberingValue() { Val = 1 }) { LevelIndex = 0 });
 
-                // Добавление определения абстрактного номера в часть документа
-                numberingPart.Numbering = new Numbering();
-                numberingPart.Numbering.Append(abstractNum);
-                numberingPart.Numbering.Append(numberingInstance);
+                                // Добавление определения абстрактного номера в часть документа
+                                numberingPart.Numbering = new Numbering();
+                                numberingPart.Numbering.Append(abstractNum);
+                                numberingPart.Numbering.Append(numberingInstance);
 
 
-                for (int i = 1; i <= 3; i++)
-                {
-                    Paragraph paragraph = new Paragraph(
-                        new ParagraphProperties(
-                            new NumberingProperties(
-                                new NumberingLevelReference() { Val = 0 }, 
-                                new NumberingId() { Val = i })), 
-                        new Run(new Text($"Элемент {i}")));
-                    answersBody.AppendChild(paragraph);
-                }*/
+                                for (int i = 1; i <= 3; i++)
+                                {
+                                    Paragraph paragraph = new Paragraph(
+                                        new ParagraphProperties(
+                                            new NumberingProperties(
+                                                new NumberingLevelReference() { Val = 0 }, 
+                                                new NumberingId() { Val = i })), 
+                                        new Run(new Text($"Элемент {i}")));
+                                    answersBody.AppendChild(paragraph);
+                                }*/
+
+                XMLMath.OfficeMath formula = new XMLMath.OfficeMath();
+                XMLMath.Run mrun = new XMLMath.Run(formula);
+                XMLMath.Paragraph mpara = new XMLMath.Paragraph(mrun);
+                Run run = new Run(mpara);
+
+                // матричка
+                XMLMath.Matrix matr = new XMLMath.Matrix(
+                    new XMLMath.MatrixProperties(
+                        new XMLMath.MatrixColumns(
+                            new XMLMath.MatrixColumn(
+                                new XMLMath.MatrixColumnProperties(
+                                    new XMLMath.MatrixColumnCount() { Val = 1 })))),
+                    new XMLMath.MatrixRow(
+                        new XMLMath.Base(
+                            new XMLMath.Run(new Text("1")))),
+                    new XMLMath.MatrixRow(
+                        new XMLMath.Base(
+                            new XMLMath.Run(new Text("2")))),
+                    new XMLMath.MatrixRow(
+                        new XMLMath.Base(
+                            new XMLMath.Run(new Text("3"))))
+                    );
+
+                // растягиваемые скобочки
+                XMLMath.Delimiter delimiter = new XMLMath.Delimiter(
+                    new XMLMath.DelimiterProperties(
+                        new XMLMath.Shape() { Val = XMLMath.ShapeDelimiterValues.Match },
+                        new XMLMath.BeginChar() { Val = "{"},
+                        new XMLMath.EndChar() { Val = ""}),
+                    new XMLMath.Base(matr));
+
+
+                formula.AppendChild(delimiter);
+
+                questionsBody.AppendChild(new Paragraph(run));
 
                 // здесь генерим задачи
                 int varNumber = 1;
