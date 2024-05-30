@@ -22,8 +22,8 @@ namespace TV_Artemev_Shadrina_24gr
         }
         protected override void v27()
         {
-            double pB = rand.Next(1, 6) * 0.05d + 0.5d;
-            double pL = rand.Next(1, 6) * 0.05d + 0.7d;
+            double pB = rand.Next(0, 5) * 0.05d + 0.5d;
+            double pL = rand.Next(0, 5) * 0.05d + 0.7d;
             double qB = 1 - pB;
             double qL = 1 - pL;
             answer1 = qB * qL;
@@ -36,11 +36,16 @@ namespace TV_Artemev_Shadrina_24gr
         }
         protected override void v28()
         {
-            
-            text = $"{number}. У бабы Глаши есть куры простых и редких пород. Вероятность снести яйцо для курицы простой породы равна 0,6, " +
-                $"а редкой — 0,2. Сегодня утром баба Глаша вынесла из курятника 5 яиц. Какова вероятность, " +
-                $"что большинство яиц снесены курами редких пород?";
-            
+            double pKarp = rand.Next(0, 5) * 0.05d + 0.3d;
+            double pKarac = rand.Next(0, 5) * 0.05d + 0.7d;
+            double qKarp = 1 - pKarp;
+            double qKarac = 1 - pKarac;
+            answer1 = pKarp * qKarac + qKarp * pKarac;
+            answer2 = qKarp * pKarac;
+            answer3 = qKarp * qKarac;
+            text = $"{number}.Николай Петрович любит рыбачить на озере. Вероятность выловить в начале рыбалки карпа " +
+                $"равна {pKarp}, а карася — {pKarac}. Какова вероятность, что в начале рыбалки: а) Николай Петрович поймал только " +
+                $"одну из этих рыб; б) поймал только карася; в) ничего не поймал.";
         }
 
         public override void Generate(int number)
