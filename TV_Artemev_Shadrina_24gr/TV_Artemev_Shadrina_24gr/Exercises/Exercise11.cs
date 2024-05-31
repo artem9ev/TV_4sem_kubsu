@@ -35,8 +35,8 @@ namespace TV_Artemev_Shadrina_24gr
         {
             double n = 1000;
             n += rand.Next(0, 2) * 9000;
-            double p = rand.Next(1, 4) / n;
-            double m = rand.Next(3, 4);
+            double p = rand.Next(1, 5) / n;
+            double m = rand.Next(3, 7);
             text = $"{number}. Учебник издан тиражом {n} экземпляров. " +
                 $"Вероятность того, что экземпляр учебника неправильно сброшюрован, равна {p}. " +
                 $"Найдите вероятность того, что тираж содержит ровно {m} бракованных книг.";
