@@ -16,6 +16,8 @@ namespace TV_Artemev_Shadrina_24gr
         private int number;
 
         private XMLMath.Run runF;
+        private XMLMath.Run runX1;
+        private XMLMath.Run runX2;
         private XMLMath.OfficeMath formulaAB;
         private float answer1, answer2;
         public Exercise16(Random rand) : base(rand)
@@ -25,6 +27,8 @@ namespace TV_Artemev_Shadrina_24gr
         protected override void v27()
         {
             runF = new XMLMath.Run();
+            runX1 = new XMLMath.Run(new Text("0, x <= 0"));
+            runX2 = new XMLMath.Run(new Text("0, x > 3"));
             XMLMath.Fraction fraction = new XMLMath.Fraction(
                 new XMLMath.Numerator(new XMLMath.Text("1")),
                 new XMLMath.Denominator(new XMLMath.Text("2")));
@@ -45,13 +49,15 @@ namespace TV_Artemev_Shadrina_24gr
         protected override void v28()
         {
             runF = new XMLMath.Run();
+            runX1 = new XMLMath.Run(new Text("0, x <= 0"));
+            runX2 = new XMLMath.Run(new Text("0, x > 1"));
 
             runF.AppendChild(new XMLMath.Superscript()
             {
                 Base = new XMLMath.Base(new XMLMath.Text("2")),
                 SuperArgument = new XMLMath.SuperArgument(new XMLMath.Text("x"))
             });
-            runF.AppendChild(new XMLMath.Text(" - 1 , 0 < x <= 3"));
+            runF.AppendChild(new XMLMath.Text(" - 1 , 0 < x <= 1"));
 
             formulaAB = new XMLMath.OfficeMath();
 
@@ -93,13 +99,11 @@ namespace TV_Artemev_Shadrina_24gr
                                 new XMLMath.MatrixColumnCount() { Val = 1 },
                                 new XMLMath.MatrixColumnJustification() { Val = XMLMath.HorizontalAlignmentValues.Left })))),
                 new XMLMath.MatrixRow(
-                    new XMLMath.Base(
-                        new XMLMath.Run(new Text("0, x <= 0")))),
+                    new XMLMath.Base(runX1)),
                 new XMLMath.MatrixRow(
                     new XMLMath.Base(runF)),
                 new XMLMath.MatrixRow(
-                    new XMLMath.Base(
-                        new XMLMath.Run(new Text("0, x > 1"))))
+                    new XMLMath.Base(runX2))
                 );
 
             // растягиваемые скобочки
@@ -110,7 +114,7 @@ namespace TV_Artemev_Shadrina_24gr
                     new XMLMath.EndChar() { Val = "" }),
                 new XMLMath.Base(matr));
 
-            formula.AppendChild(new XMLMath.Text("F(X) = "));
+            formula.AppendChild(new XMLMath.Text("F(x) = "));
             formula.AppendChild(delimiter);
 
             XMLMath.Run mrunAB = new XMLMath.Run(formulaAB);
