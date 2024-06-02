@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
 using XMLMath = DocumentFormat.OpenXml.Math;
+using Accord.Statistics.Distributions.Univariate;
 
 namespace TV_Artemev_Shadrina_24gr
 {
@@ -22,6 +23,7 @@ namespace TV_Artemev_Shadrina_24gr
         private double p;
         private double m;
         private bool isV27 = false;
+        private string answer;
 
         public Exercise20(Random rand) : base(rand)
         {
@@ -29,18 +31,34 @@ namespace TV_Artemev_Shadrina_24gr
         }
         protected override void v27()
         {
-            sigma = 15;
-            p = 0.97d;
-            m = 4.5d;
-            text1 = $"{number}. Отклонение веса железобетонных изделий от стандарта есть нормальная случайная величина (σ = {sigma} кг). " +
-                $"В каком диапазоне окажутся с вероятностью {p} веса изделий при их массовом изготовлении, если стандартный вес изделия равен {m} т?";
-            
+            double m = rand.Next(7, 12) * 500;
+            double sigma = 15;
+            double p = (double)(rand.Next(90, 100)) / 100;
+            text1 = $"Отклонение веса железобетонных изделий от стандарта " +
+                $"есть нормальная случайная величина (σ  = 15 кг). В каком диапазоне " +
+                $"окажутся с вероятностью {p} веса изделий при их массовом изготовлении, " +
+                $"если стандартный вес изделия равен {(double)m / 1000} т?";
+            NormalDistribution norm = new NormalDistribution(0, 1);
+
+            double z1 = norm.InverseDistributionFunction((1 - p) / 2);
+            double z2 = norm.InverseDistributionFunction((1 + p) / 2);
+
+            double x1 = m + z1 * sigma;
+            double x2 = m + z2 * sigma;
+
+            answer = Math.Round(x1, 4) + " < X < " + Math.Round(x2, 4);
+
         }
         protected override void v28()
         {
-            lambda = 0.01d;
-            text2 = $"{number}. Вероятность выхода из строя опорного подшипника за время эксплуатации t задается формулой: "; // тут формула
+            
+            text2 = $"{number}. Вероятность выхода из строя опорного подшипника за время эксплуатации t задается формулой: "; 
             text3 = $". Случайная величина Т — время безотказной эксплуатации подшипника (в часах). Найти числовые характеристики случайной величины: M(T), D(T), σ(T).";
+            lambda = (double)rand.Next(1, 10) / 100;
+            double MT = Math.Round(1.0 / lambda, 4);
+            double DT = Math.Round(1.0 / Math.Pow(lambda, 2), 4);
+            double sT = MT;
+            answer = $"M(T) = {MT}; D(T) = {DT}; σ(T) = {sT}";
         }
 
         public override void Generate(int number)
@@ -92,8 +110,8 @@ namespace TV_Artemev_Shadrina_24gr
         {
             Paragraph para = new Paragraph();
             Run run = new Run();
-            //Text t = new Text($"{number}. a) {answer1};    б) {answer2};");
-            //run.AppendChild(t);
+            Text t = new Text($"{number}. {answer}");
+            run.AppendChild(t);
             para.AppendChild(run);
             body.AppendChild(para);
         }
