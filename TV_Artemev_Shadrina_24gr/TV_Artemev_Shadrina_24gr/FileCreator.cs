@@ -128,8 +128,10 @@ namespace TV_Artemev_Shadrina_24gr
 
                 TableRow dataRow = new TableRow();
                 dataRow.Append(
-                    new TableCell(new Paragraph(new Run(new Text("Data1")))),
-                    new TableCell(new Paragraph(new Run(new Text("Data2")))
+                    new TableCell(new TableCellProperties(new VerticalMerge() { Val = MergedCellValues.Restart }), new Paragraph(new Run(new Text("1")))),
+                    new TableCell(new TableCellProperties(new VerticalMerge() { Val = MergedCellValues.Restart }), new Paragraph(new Run(new Text("2")))),
+                    new TableCell(new TableCellProperties(new VerticalMerge() { Val = MergedCellValues.Restart }), new Paragraph(new Run(new Text("3")))),
+                    new TableCell(new TableCellProperties(new VerticalMerge() { Val = MergedCellValues.Restart }), new Paragraph(new Run(new Text("4")))
                 ));
                 table.Append(dataRow);
 
