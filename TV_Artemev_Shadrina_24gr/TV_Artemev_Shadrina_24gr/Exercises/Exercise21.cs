@@ -15,39 +15,33 @@ namespace TV_Artemev_Shadrina_24gr
         private string text;
         private int number;
 
-        private float answer1, answer2;
+        private double answer, F1, F2;
         public Exercise21(Random rand) : base(rand)
         {
 
         }
         protected override void v27()
         {
-            int min = 2;
-            int max = 5;
-            int numRyab, numYabl, numVish;
-            numRyab = rand.Next(min, max);
-            numYabl = rand.Next(min, max);
-            numVish = numRyab;
-            text = $"{number}. Садовод решил посадить вдоль дорожки к дому в ряд {numRyab} рябины, {numYabl} яблони и {numVish} вишни. " +
-                $"Он подготовил саженцы и выкопал ямы для посадки. Пока садовод отдыхал, его племянник, решив помочь дяде, " +
-                $"посадил деревца, не зная нужной последовательности. Какова вероятность, что: а) посадка окажется точно такой, " +
-                $"какой ее задумал дядя; б) на своих местах окажутся только яблони?";
-            float fact = TMath.Fact(numRyab) * TMath.Fact(numYabl) * TMath.Fact(numVish);
-            answer1 = fact * fact / TMath.Fact(numRyab + numYabl + numVish);
-            answer2 = answer1;
+            double m = 90, a = 0, o=20;
+            int b = rand.Next(4,10)*10;
+            text = $"{number}. Число вагонов в составе, прибывающем на расформирование, является гауссовской случайной величиной с параметрами: m = {m}, σ = {o}. " +
+                $"Какова вероятность того, что в составе окажется менее {b} вагонов? ";
+           F1 = TMath.func_laplace((b - m) / o);
+           F2 = -0.499997;
+           answer = Math.Round(F1 - F2,4);
         }
         protected override void v28()
         {
-            int n0 = rand.Next(6, 10);
-            int chernik1 = n0 - 4;
-            int chernik2 = rand.Next(4, 6);
-            int cgush = n0 - chernik2;
-            text = $"{number}. В киоске продаются стаканчики мороженого разных видов: шоколадное, пломбир, а также с наполнителями " +
-                $"из карамели, вареной сгущенки, черники. Студент для себя и своих друзей покупает наугад {n0} стаканчиков мороженого. " +
-                $"Какова вероятность, что он купил: а) 2 пломбира, 2 шоколадных и {chernik1} с черникой; " +
-                $"б) {chernik2} стаканчика с черничным наполнителем и {cgush} с вареной сгущенкой?";
-            answer1 = 4f * chernik1 / 125f;
-            answer2 = chernik2 * cgush / 25f;
+            double m, a, b, o = 3 * Math.Sqrt(2);
+            a = rand.Next(1, 3) * 10;
+            b = rand.Next(3, 6) * 10;
+            m = 25;
+            text = $"{number}. Случайная величина Х имеет распределение Гаусса с плотностью вероятности:" +
+                $"                 m = {m}  (ТУТ ВМЕСТО M ДОЛЖНА БЫТЬ ФОРМУЛА С M)                " +
+                $"  Определить вероятность попадания значения Х в интервал ({a}; {b}), построить график f(x), указать интервал [m – 3σ; m + 3σ].";
+            F1 = TMath.func_laplace((b - m) / o);
+            F2 = TMath.func_laplace((a - m) / o);
+            answer = Math.Round(F1 - F2,4);
         }
 
         public override void Generate(int number)
@@ -75,7 +69,7 @@ namespace TV_Artemev_Shadrina_24gr
         {
             Paragraph para = new Paragraph();
             Run run = new Run();
-            Text t = new Text($"{number}. a) {answer1};    б) {answer2};");
+            Text t = new Text($"{number}. Ф1-Ф2={F1}-({F2})={answer}");
             run.AppendChild(t);
             para.AppendChild(run);
             body.AppendChild(para);
