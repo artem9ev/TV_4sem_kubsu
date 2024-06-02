@@ -89,3 +89,12 @@ D:\Фото-видео файлы  оригинал\Учёба ВУЗ\2 курс
 D:\Фото-видео файлы  оригинал\Учёба ВУЗ\2 курс\Web 2 курс\Githubproject\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\obj\Debug\TV_Artemev_Shadrina_24gr.csproj.CopyComplete
 D:\Фото-видео файлы  оригинал\Учёба ВУЗ\2 курс\Web 2 курс\Githubproject\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\obj\Debug\TV_Artemev_Shadrina_24gr.exe
 D:\Фото-видео файлы  оригинал\Учёба ВУЗ\2 курс\Web 2 курс\Githubproject\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\obj\Debug\TV_Artemev_Shadrina_24gr.pdb
+D:\Фото-видео файлы  оригинал\Учёба ВУЗ\2 курс\Web 2 курс\Githubproject\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\bin\Debug\Accord.dll.config
+D:\Фото-видео файлы  оригинал\Учёба ВУЗ\2 курс\Web 2 курс\Githubproject\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\bin\Debug\Accord.dll
+D:\Фото-видео файлы  оригинал\Учёба ВУЗ\2 курс\Web 2 курс\Githubproject\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\bin\Debug\Accord.Math.Core.dll
+D:\Фото-видео файлы  оригинал\Учёба ВУЗ\2 курс\Web 2 курс\Githubproject\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\bin\Debug\Accord.Math.dll
+D:\Фото-видео файлы  оригинал\Учёба ВУЗ\2 курс\Web 2 курс\Githubproject\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\bin\Debug\Accord.Statistics.dll
+D:\Фото-видео файлы  оригинал\Учёба ВУЗ\2 курс\Web 2 курс\Githubproject\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\bin\Debug\Accord.xml
+D:\Фото-видео файлы  оригинал\Учёба ВУЗ\2 курс\Web 2 курс\Githubproject\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\bin\Debug\Accord.Math.xml
+D:\Фото-видео файлы  оригинал\Учёба ВУЗ\2 курс\Web 2 курс\Githubproject\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\bin\Debug\Accord.Math.Core.xml
+D:\Фото-видео файлы  оригинал\Учёба ВУЗ\2 курс\Web 2 курс\Githubproject\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\bin\Debug\Accord.Statistics.xml
