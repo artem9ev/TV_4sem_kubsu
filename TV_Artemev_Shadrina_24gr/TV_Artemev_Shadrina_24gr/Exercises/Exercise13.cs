@@ -15,43 +15,61 @@ namespace TV_Artemev_Shadrina_24gr
         private string text;
         private int number;
 
-        private float answer1, answer2;
+        private int n1;
+        private double MX, DX, SX;
+        private double[] x, y;
         public Exercise13(Random rand) : base(rand)
         {
-
+            MX = 0d;
+            DX = 0d;
+            SX = 0d;
+            x = null;
+            y = null;
         }
         protected override void v27()
         {
-            int min = 2;
-            int max = 5;
-            int numRyab, numYabl, numVish;
-            numRyab = rand.Next(min, max);
-            numYabl = rand.Next(min, max);
-            numVish = numRyab;
-            text = $"{number}. Садовод решил посадить вдоль дорожки к дому в ряд {numRyab} рябины, {numYabl} яблони и {numVish} вишни. " +
-                $"Он подготовил саженцы и выкопал ямы для посадки. Пока садовод отдыхал, его племянник, решив помочь дяде, " +
-                $"посадил деревца, не зная нужной последовательности. Какова вероятность, что: а) посадка окажется точно такой, " +
-                $"какой ее задумал дядя; б) на своих местах окажутся только яблони?";
-            float fact = TMath.Fact(numRyab) * TMath.Fact(numYabl) * TMath.Fact(numVish);
-            answer1 = fact * fact / TMath.Fact(numRyab + numYabl + numVish);
-            answer2 = answer1;
+            int nMan = rand.Next(4, 8);
+            int nWoman = rand.Next(4, 8);
+            int n = 4;
+            text = $"{number}. Из группы в {nMan} мужчин и {nWoman} женщин случайным образом выбирают {n} человека. Составить ряд " +
+                $"распределения числа мужчин среди выбранных людей. Найти M(X) и D(X) этой случайной величины.";
+            n1 = n + 1;
+            x = new double[n1];
+            y = new double[n1];
+            for (int i = 0; i < n1; i++)
+            {
+                x[i] = i;
+                y[i] = TMath.Comb(nMan, (int)x[i]) * TMath.Comb(nWoman, (n - (int)x[i])) / TMath.Comb((nMan + nWoman), n);
+                MX += x[i] * y[i];
+                DX += (x[i] - MX) * (x[i] - MX) * y[i];
+            }
         }
         protected override void v28()
         {
-            int n0 = rand.Next(6, 10);
-            int chernik1 = n0 - 4;
-            int chernik2 = rand.Next(4, 6);
-            int cgush = n0 - chernik2;
-            text = $"{number}. В киоске продаются стаканчики мороженого разных видов: шоколадное, пломбир, а также с наполнителями " +
-                $"из карамели, вареной сгущенки, черники. Студент для себя и своих друзей покупает наугад {n0} стаканчиков мороженого. " +
-                $"Какова вероятность, что он купил: а) 2 пломбира, 2 шоколадных и {chernik1} с черникой; " +
-                $"б) {chernik2} стаканчика с черничным наполнителем и {cgush} с вареной сгущенкой?";
-            answer1 = 4f * chernik1 / 125f;
-            answer2 = chernik2 * cgush / 25f;
+            double p = rand.Next(0, 5) * 0.05d + 0.1d;
+            double q = 1 - p;
+            int n = 4;
+            text = $"{number}. Школьник решает {n} примера по математике. Вероятность сделать ошибку в вычислениях одного примера равна {p}. " +
+                $"Составить ряд распределения числа правильно решенных примеров.";
+            n1 = n + 1;
+            x = new double[n1]; 
+            y = new double[n1];
+            for (int i = 0; i < n1; i++)
+            {
+                x[i] = i;
+                y[i] = TMath.Comb(n, i) * Math.Pow(p, i) * Math.Pow(q, n - i);
+                MX += x[i] * y[i];
+                DX += (x[i] - MX) * (x[i] - MX) * y[i];
+            }
         }
 
         public override void Generate(int number)
         {
+            MX = 0d;
+            DX = 0d;
+            SX = 0d;
+            x = null;
+            y = null;
             this.number = number;
             if (rand.Next(0, 2) == 1)
             {
@@ -75,7 +93,7 @@ namespace TV_Artemev_Shadrina_24gr
         {
             Paragraph para = new Paragraph();
             Run run = new Run();
-            Text t = new Text($"{number}. a) {answer1};    б) {answer2};");
+            Text t = new Text($"{number}. MX: {MX}; DX: {DX};");
             run.AppendChild(t);
             para.AppendChild(run);
             body.AppendChild(para);

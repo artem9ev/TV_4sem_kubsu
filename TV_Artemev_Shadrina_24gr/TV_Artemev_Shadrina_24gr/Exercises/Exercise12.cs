@@ -15,43 +15,79 @@ namespace TV_Artemev_Shadrina_24gr
         private string text;
         private int number;
 
-        private float answer1, answer2;
+        private int n1;
+        private double MX, DX, SX;
+        private double[] x, y;
         public Exercise12(Random rand) : base(rand)
         {
-
+            MX = 0d;
+            DX = 0d;
+            SX = 0d;
         }
         protected override void v27()
         {
-            int min = 2;
-            int max = 5;
-            int numRyab, numYabl, numVish;
-            numRyab = rand.Next(min, max);
-            numYabl = rand.Next(min, max);
-            numVish = numRyab;
-            text = $"{number}. Садовод решил посадить вдоль дорожки к дому в ряд {numRyab} рябины, {numYabl} яблони и {numVish} вишни. " +
-                $"Он подготовил саженцы и выкопал ямы для посадки. Пока садовод отдыхал, его племянник, решив помочь дяде, " +
-                $"посадил деревца, не зная нужной последовательности. Какова вероятность, что: а) посадка окажется точно такой, " +
-                $"какой ее задумал дядя; б) на своих местах окажутся только яблони?";
-            float fact = TMath.Fact(numRyab) * TMath.Fact(numYabl) * TMath.Fact(numVish);
-            answer1 = fact * fact / TMath.Fact(numRyab + numYabl + numVish);
-            answer2 = answer1;
+            double n = 5;
+            double var = rand.Next(3, 8);
+            double p = 1 / n;
+            double q = 1 - p;
+            text = $"{number}. Контрольное задание состоит из 5 вопросов. На каждый из них дается {var} варианта ответов, " +
+                $"только один из которых правильный. Составьте ряд распределения числа правильных ответов для испытуемого, " +
+                $"не знающего ответы (предполагается, что ответ выбирается наудачу). " +
+                $"Найти М(Х), D(X), σ(X), F(X) этой случайной величины. Построить график F(X). ";
+            n1 = (int)n + 1;
+            x = new double[n1];
+            y = new double[n1];
+            for (int i = 0; i < n1; i++)
+            {
+                x[i] = i;
+                y[i] = TMath.Comb(6, i) * Math.Pow(q, (n1 - i)) * Math.Pow(p, i);
+                MX += x[i] * y[i];
+                DX += (x[i] - MX) * (x[i] - MX) * y[i];
+                SX = Math.Sqrt(DX);
+            }
         }
         protected override void v28()
         {
-            int n0 = rand.Next(6, 10);
-            int chernik1 = n0 - 4;
-            int chernik2 = rand.Next(4, 6);
-            int cgush = n0 - chernik2;
-            text = $"{number}. В киоске продаются стаканчики мороженого разных видов: шоколадное, пломбир, а также с наполнителями " +
-                $"из карамели, вареной сгущенки, черники. Студент для себя и своих друзей покупает наугад {n0} стаканчиков мороженого. " +
-                $"Какова вероятность, что он купил: а) 2 пломбира, 2 шоколадных и {chernik1} с черникой; " +
-                $"б) {chernik2} стаканчика с черничным наполнителем и {cgush} с вареной сгущенкой?";
-            answer1 = 4f * chernik1 / 125f;
-            answer2 = chernik2 * cgush / 25f;
+            int n = 8;
+            int m = rand.Next(2, 5);
+            double p = 1d / m;
+            double q = 1d - p;
+            string amount = "";
+            switch (m)
+            {
+                case 2:
+                    amount = "половина";
+                    break;
+                case 3:
+                    amount = "треть";
+                    break;
+                case 4:
+                    amount = "четверть";
+                    break;
+            }
+            text = $"{number}. Подсчитано, что {amount} женщин, посещающих продовольственный магазин, покупает обезжиренный йогурт. " +
+                $"Составить ряд распределения числа женщин, купивших обезжиренный йогурт, если магазин посетили {n} женщин. " +
+                $"Найти М(Х), D(X), σ(X), F(X) этой случайной величины. Построить график F(X).";
+            n1 = n + 1;
+            x = new double[n1];
+            y = new double[n1];
+            for (int i = 0; i < n1; i++)
+            {
+                x[i] = i;
+                y[i] = TMath.Comb(6, i) * Math.Pow(q, (n1 - i)) * Math.Pow(p, i);
+                MX += x[i] * y[i];
+                DX += (x[i] - MX) * (x[i] - MX) * y[i];
+                SX = Math.Sqrt(DX);
+            }
         }
 
         public override void Generate(int number)
         {
+            MX = 0d;
+            DX = 0d;
+            SX = 0d;
+            x = null;
+            y = null;
             this.number = number;
             if (rand.Next(0, 2) == 1)
             {
@@ -73,12 +109,54 @@ namespace TV_Artemev_Shadrina_24gr
         }
         public override void WriteAnswer(Body body)
         {
+            XMLMath.OfficeMath formula = new XMLMath.OfficeMath();
+            XMLMath.Run mrun = new XMLMath.Run(formula);
+            XMLMath.Paragraph mpara = new XMLMath.Paragraph(mrun);
+            Run formulaRun = new Run(mpara);
+
+            // матричка
+            XMLMath.Matrix matr = new XMLMath.Matrix(
+                new XMLMath.MatrixProperties(
+                    new XMLMath.MatrixColumns(
+                        new XMLMath.MatrixColumn(
+                            new XMLMath.MatrixColumnProperties(
+                                new XMLMath.MatrixColumnCount() { Val = 1 },
+                                new XMLMath.MatrixColumnJustification() { Val = XMLMath.HorizontalAlignmentValues.Left }))))
+                );
+
+            double y0 = 0d;
+            matr.AppendChild(new XMLMath.MatrixRow(new XMLMath.Base(
+                new XMLMath.Run(new XMLMath.Text($"{y0}; x <= {x[0]}")))));
+            double x0, x1;
+            for (int i = 0; i < n1 - 1; i++)
+            {
+                x0 = x[i];
+                x1 = x[i + 1];
+                y0 += y[i];
+                matr.AppendChild(new XMLMath.MatrixRow(new XMLMath.Base(
+                    new XMLMath.Run(new XMLMath.Text($"{y0}; {x0} < x <= {x1}")))));
+            }
+            matr.AppendChild(new XMLMath.MatrixRow(new XMLMath.Base(
+                new XMLMath.Run(new XMLMath.Text($"{y[n1 - 1]}; {x[n1 - 1]} < x")))));
+
+            // растягиваемые скобочки
+            XMLMath.Delimiter delimiter = new XMLMath.Delimiter(
+                new XMLMath.DelimiterProperties(
+                    new XMLMath.Shape() { Val = XMLMath.ShapeDelimiterValues.Match },
+                    new XMLMath.BeginChar() { Val = "{" },
+                    new XMLMath.EndChar() { Val = "" }),
+                new XMLMath.Base(matr));
+
+            formula.AppendChild(new XMLMath.Text("F(X) = "));
+            formula.AppendChild(delimiter);
+
             Paragraph para = new Paragraph();
             Run run = new Run();
-            Text t = new Text($"{number}. a) {answer1};    б) {answer2};");
+            Text t = new Text($"{number}. M(X): {MX}; D(X): {DX}; σ(X): {SX}");
             run.AppendChild(t);
             para.AppendChild(run);
             body.AppendChild(para);
+            body.AppendChild(new Paragraph(formulaRun));
         }
     }
 }
