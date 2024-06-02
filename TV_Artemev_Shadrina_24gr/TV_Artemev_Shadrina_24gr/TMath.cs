@@ -28,7 +28,7 @@ namespace TV_Artemev_Shadrina_24gr
             }
             return p;
         }
-        public static double func_laplace(double x) //возвращает значение Ф(х)
+        public static double Laplace(double x) //возвращает значение Ф(х)
         {
             double h = x / 100000.0;
             double integral = 0;
@@ -42,11 +42,11 @@ namespace TV_Artemev_Shadrina_24gr
 
             for (int i = 1; i < x_vals.Count; i++)
             {
-                integral += (h / 6) * (f(x_vals[i - 1]) + 4 * f((x_vals[i] + x_vals[i - 1]) / 2) + f(x_vals[i]));
+                integral += (h / 6) * (Get_f(x_vals[i - 1]) + 4 * Get_f((x_vals[i] + x_vals[i - 1]) / 2) + Get_f(x_vals[i]));
             }
             return Math.Round(integral,4);
         }
-        private static double f(double x) //то что под интегралом
+        public static double Get_f(double x) //то что под интегралом
         {
             return (1.0 / Math.Sqrt(2 * Math.PI)) * Math.Exp(-(x * x) / 2);
         }

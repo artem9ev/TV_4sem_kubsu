@@ -26,7 +26,7 @@ namespace TV_Artemev_Shadrina_24gr
             int b = rand.Next(4,10)*10;
             text = $"{number}. Число вагонов в составе, прибывающем на расформирование, является гауссовской случайной величиной с параметрами: m = {m}, σ = {o}. " +
                 $"Какова вероятность того, что в составе окажется менее {b} вагонов? ";
-           F1 = TMath.func_laplace((b - m) / o);
+           F1 = TMath.Laplace((b - m) / o);
            F2 = -0.499997;
            answer = Math.Round(F1 - F2,4);
         }
@@ -39,8 +39,8 @@ namespace TV_Artemev_Shadrina_24gr
             text = $"{number}. Случайная величина Х имеет распределение Гаусса с плотностью вероятности:" +
                 $"                 m = {m}  (ТУТ ВМЕСТО M ДОЛЖНА БЫТЬ ФОРМУЛА С M)                " +
                 $"  Определить вероятность попадания значения Х в интервал ({a}; {b}), построить график f(x), указать интервал [m – 3σ; m + 3σ].";
-            F1 = TMath.func_laplace((b - m) / o);
-            F2 = TMath.func_laplace((a - m) / o);
+            F1 = TMath.Laplace((b - m) / o);
+            F2 = TMath.Laplace((a - m) / o);
             answer = Math.Round(F1 - F2,4);
         }
 
