@@ -15,39 +15,56 @@ namespace TV_Artemev_Shadrina_24gr
         private string text;
         private int number;
 
+        private XMLMath.Run runF;
+        private XMLMath.Run runX1;
+        private XMLMath.Run runX2;
         private float answer1, answer2;
         public Exercise17(Random rand) : base(rand)
         {
-
+            text = $"{number}. Дана плотность вероятности f(x) непрерывной случайной величины X.";
         }
         protected override void v27()
         {
-            int min = 2;
-            int max = 5;
-            int numRyab, numYabl, numVish;
-            numRyab = rand.Next(min, max);
-            numYabl = rand.Next(min, max);
-            numVish = numRyab;
-            text = $"{number}. Садовод решил посадить вдоль дорожки к дому в ряд {numRyab} рябины, {numYabl} яблони и {numVish} вишни. " +
-                $"Он подготовил саженцы и выкопал ямы для посадки. Пока садовод отдыхал, его племянник, решив помочь дяде, " +
-                $"посадил деревца, не зная нужной последовательности. Какова вероятность, что: а) посадка окажется точно такой, " +
-                $"какой ее задумал дядя; б) на своих местах окажутся только яблони?";
-            float fact = TMath.Fact(numRyab) * TMath.Fact(numYabl) * TMath.Fact(numVish);
-            answer1 = fact * fact / TMath.Fact(numRyab + numYabl + numVish);
-            answer2 = answer1;
+            runF = new XMLMath.Run();
+            runX1 = new XMLMath.Run(new XMLMath.Text("0, x < 0"));
+            runX2 = new XMLMath.Run(new XMLMath.Text("0, x > 2"));
+
+            runF.AppendChild(new XMLMath.RunProperties());
+            XMLMath.Delimiter delimiter = new XMLMath.Delimiter(
+                new XMLMath.Base(
+                    new XMLMath.Text("4x - "),
+                    new XMLMath.Superscript()
+                    {
+                        Base = new XMLMath.Base(new XMLMath.Text("x")),
+                        SuperArgument = new XMLMath.SuperArgument(new XMLMath.Text("2"))
+                    })
+                );
+            runF.AppendChild(new XMLMath.Text("a"));
+            runF.AppendChild(delimiter);
+            runF.AppendChild(new XMLMath.Text(", 0 ≤ x ≤ 2"));
         }
         protected override void v28()
         {
-            int n0 = rand.Next(6, 10);
-            int chernik1 = n0 - 4;
-            int chernik2 = rand.Next(4, 6);
-            int cgush = n0 - chernik2;
-            text = $"{number}. В киоске продаются стаканчики мороженого разных видов: шоколадное, пломбир, а также с наполнителями " +
-                $"из карамели, вареной сгущенки, черники. Студент для себя и своих друзей покупает наугад {n0} стаканчиков мороженого. " +
-                $"Какова вероятность, что он купил: а) 2 пломбира, 2 шоколадных и {chernik1} с черникой; " +
-                $"б) {chernik2} стаканчика с черничным наполнителем и {cgush} с вареной сгущенкой?";
-            answer1 = 4f * chernik1 / 125f;
-            answer2 = chernik2 * cgush / 25f;
+            runF = new XMLMath.Run();
+            runX1 = new XMLMath.Run(
+                new XMLMath.Text("0, x ≤ -"), 
+                new XMLMath.Fraction(new XMLMath.Numerator(new XMLMath.Text("𝝅")), new XMLMath.Denominator(new XMLMath.Text("2")))
+                );
+            runX2 = new XMLMath.Run(
+                new XMLMath.Text("0, x > "),
+                new XMLMath.Fraction(new XMLMath.Numerator(new XMLMath.Text("𝝅")), new XMLMath.Denominator(new XMLMath.Text("2")))
+                );
+
+            runF.AppendChild(new XMLMath.Text("a ⋅ "));
+            runF.AppendChild(new XMLMath.Superscript()
+            {
+                Base = new XMLMath.Base(new XMLMath.Text("cos")),
+                SuperArgument = new XMLMath.SuperArgument(new XMLMath.Text("2"))
+            });
+            runF.AppendChild(new XMLMath.Text("x , -"));
+            runF.AppendChild(new XMLMath.Fraction(new XMLMath.Numerator(new XMLMath.Text("𝝅")), new XMLMath.Denominator(new XMLMath.Text("2"))));
+            runF.AppendChild(new XMLMath.Text(" < x ≤ "));
+            runF.AppendChild(new XMLMath.Fraction(new XMLMath.Numerator(new XMLMath.Text("𝝅")), new XMLMath.Denominator(new XMLMath.Text("2"))));
         }
 
         public override void Generate(int number)
@@ -64,12 +81,54 @@ namespace TV_Artemev_Shadrina_24gr
         }
         public override void WriteQuestion(Body body)
         {
+            XMLMath.OfficeMath formula = new XMLMath.OfficeMath();
+            XMLMath.Run mrun = new XMLMath.Run(formula);
+            XMLMath.Paragraph mpara = new XMLMath.Paragraph(mrun);
+            Run runFormula = new Run(mpara);
+
+            // матричка
+            XMLMath.Matrix matr = new XMLMath.Matrix(
+                new XMLMath.MatrixProperties(
+                    new XMLMath.MatrixColumns(
+                        new XMLMath.MatrixColumn(
+                            new XMLMath.MatrixColumnProperties(
+                                new XMLMath.MatrixColumnCount() { Val = 1 },
+                                new XMLMath.MatrixColumnJustification() { Val = XMLMath.HorizontalAlignmentValues.Left })))),
+                new XMLMath.MatrixRow(
+                    new XMLMath.Base(runX1)),
+                new XMLMath.MatrixRow(
+                    new XMLMath.Base(runF)),
+                new XMLMath.MatrixRow(
+                    new XMLMath.Base(runX2))
+                );
+
+            // растягиваемые скобочки
+            XMLMath.Delimiter delimiter = new XMLMath.Delimiter(
+                new XMLMath.DelimiterProperties(
+                    new XMLMath.Shape() { Val = XMLMath.ShapeDelimiterValues.Match },
+                    new XMLMath.BeginChar() { Val = "{" },
+                    new XMLMath.EndChar() { Val = "" }),
+                new XMLMath.Base(matr));
+
+            formula.AppendChild(new XMLMath.Text("f(x) = "));
+            formula.AppendChild(delimiter);
+
             Paragraph para = new Paragraph();
-            Run run = new Run();
-            Text t = new Text(text);
-            run.AppendChild(t);
+            Run run = new Run(
+                new Text(text),
+                new CarriageReturn(),
+                new Text("Требуется:"),
+                new CarriageReturn(),
+                new Text("1) найти параметр a;"),
+                new CarriageReturn(),
+                new Text("2) найти функцию распределения F(x);"),
+                new CarriageReturn(),
+                new Text("3) построить графики f(x) и F(x);"),
+                new CarriageReturn(),
+                new Text("4) найти ассиметрию и эксцесс X;"));
             para.AppendChild(run);
             body.AppendChild(para);
+            body.AppendChild(new Paragraph(runFormula));
         }
         public override void WriteAnswer(Body body)
         {

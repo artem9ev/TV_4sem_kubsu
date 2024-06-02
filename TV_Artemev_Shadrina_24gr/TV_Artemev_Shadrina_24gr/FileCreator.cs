@@ -117,7 +117,7 @@ namespace TV_Artemev_Shadrina_24gr
                                     new XMLMath.MatrixColumnJustification() { Val = XMLMath.HorizontalAlignmentValues.Left })))),
                     new XMLMath.MatrixRow(
                         new XMLMath.Base(
-                            new XMLMath.Run(new Text("1")))),
+                            new XMLMath.Run(new Text("≥≤αβσ⋅𝝅∆")))),
                     new XMLMath.MatrixRow(
                         new XMLMath.Base(
                             new XMLMath.Run(new Text("2")))),

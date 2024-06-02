@@ -58,3 +58,34 @@ K:\bread\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\obj\Deb
 K:\bread\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\obj\Debug\TV_Artemev_Shadrina_24gr.csproj.CopyComplete
 K:\bread\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\obj\Debug\TV_Artemev_Shadrina_24gr.exe
 K:\bread\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\obj\Debug\TV_Artemev_Shadrina_24gr.pdb
+D:\Фото-видео файлы  оригинал\Учёба ВУЗ\2 курс\Web 2 курс\Githubproject\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\bin\Debug\libSkiaSharp.dylib
+D:\Фото-видео файлы  оригинал\Учёба ВУЗ\2 курс\Web 2 курс\Githubproject\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\bin\Debug\x86\libSkiaSharp.dll
+D:\Фото-видео файлы  оригинал\Учёба ВУЗ\2 курс\Web 2 курс\Githubproject\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\bin\Debug\x64\libSkiaSharp.dll
+D:\Фото-видео файлы  оригинал\Учёба ВУЗ\2 курс\Web 2 курс\Githubproject\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\bin\Debug\arm64\libSkiaSharp.dll
+D:\Фото-видео файлы  оригинал\Учёба ВУЗ\2 курс\Web 2 курс\Githubproject\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\bin\Debug\TV_Artemev_Shadrina_24gr.exe.config
+D:\Фото-видео файлы  оригинал\Учёба ВУЗ\2 курс\Web 2 курс\Githubproject\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\bin\Debug\TV_Artemev_Shadrina_24gr.exe
+D:\Фото-видео файлы  оригинал\Учёба ВУЗ\2 курс\Web 2 курс\Githubproject\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\bin\Debug\TV_Artemev_Shadrina_24gr.pdb
+D:\Фото-видео файлы  оригинал\Учёба ВУЗ\2 курс\Web 2 курс\Githubproject\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\bin\Debug\DocumentFormat.OpenXml.dll
+D:\Фото-видео файлы  оригинал\Учёба ВУЗ\2 курс\Web 2 курс\Githubproject\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\bin\Debug\DocumentFormat.OpenXml.Framework.dll
+D:\Фото-видео файлы  оригинал\Учёба ВУЗ\2 курс\Web 2 курс\Githubproject\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\bin\Debug\SkiaSharp.dll
+D:\Фото-видео файлы  оригинал\Учёба ВУЗ\2 курс\Web 2 курс\Githubproject\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\bin\Debug\System.Buffers.dll
+D:\Фото-видео файлы  оригинал\Учёба ВУЗ\2 курс\Web 2 курс\Githubproject\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\bin\Debug\System.Memory.dll
+D:\Фото-видео файлы  оригинал\Учёба ВУЗ\2 курс\Web 2 курс\Githubproject\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\bin\Debug\System.Numerics.Vectors.dll
+D:\Фото-видео файлы  оригинал\Учёба ВУЗ\2 курс\Web 2 курс\Githubproject\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\bin\Debug\System.Runtime.CompilerServices.Unsafe.dll
+D:\Фото-видео файлы  оригинал\Учёба ВУЗ\2 курс\Web 2 курс\Githubproject\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\bin\Debug\DocumentFormat.OpenXml.xml
+D:\Фото-видео файлы  оригинал\Учёба ВУЗ\2 курс\Web 2 курс\Githubproject\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\bin\Debug\DocumentFormat.OpenXml.Framework.xml
+D:\Фото-видео файлы  оригинал\Учёба ВУЗ\2 курс\Web 2 курс\Githubproject\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\bin\Debug\SkiaSharp.pdb
+D:\Фото-видео файлы  оригинал\Учёба ВУЗ\2 курс\Web 2 курс\Githubproject\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\bin\Debug\SkiaSharp.xml
+D:\Фото-видео файлы  оригинал\Учёба ВУЗ\2 курс\Web 2 курс\Githubproject\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\bin\Debug\System.Buffers.xml
+D:\Фото-видео файлы  оригинал\Учёба ВУЗ\2 курс\Web 2 курс\Githubproject\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\bin\Debug\System.Memory.xml
+D:\Фото-видео файлы  оригинал\Учёба ВУЗ\2 курс\Web 2 курс\Githubproject\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\bin\Debug\System.Numerics.Vectors.xml
+D:\Фото-видео файлы  оригинал\Учёба ВУЗ\2 курс\Web 2 курс\Githubproject\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\bin\Debug\System.Runtime.CompilerServices.Unsafe.xml
+D:\Фото-видео файлы  оригинал\Учёба ВУЗ\2 курс\Web 2 курс\Githubproject\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\obj\Debug\TV_Artemev_Shadrina_24gr.csproj.AssemblyReference.cache
+D:\Фото-видео файлы  оригинал\Учёба ВУЗ\2 курс\Web 2 курс\Githubproject\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\obj\Debug\TV_Artemev_Shadrina_24gr.csproj.SuggestedBindingRedirects.cache
+D:\Фото-видео файлы  оригинал\Учёба ВУЗ\2 курс\Web 2 курс\Githubproject\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\obj\Debug\TV_Artemev_Shadrina_24gr.MainWindow.resources
+D:\Фото-видео файлы  оригинал\Учёба ВУЗ\2 курс\Web 2 курс\Githubproject\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\obj\Debug\TV_Artemev_Shadrina_24gr.Properties.Resources.resources
+D:\Фото-видео файлы  оригинал\Учёба ВУЗ\2 курс\Web 2 курс\Githubproject\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\obj\Debug\TV_Artemev_Shadrina_24gr.csproj.GenerateResource.cache
+D:\Фото-видео файлы  оригинал\Учёба ВУЗ\2 курс\Web 2 курс\Githubproject\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\obj\Debug\TV_Artemev_Shadrina_24gr.csproj.CoreCompileInputs.cache
+D:\Фото-видео файлы  оригинал\Учёба ВУЗ\2 курс\Web 2 курс\Githubproject\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\obj\Debug\TV_Artemev_Shadrina_24gr.csproj.CopyComplete
+D:\Фото-видео файлы  оригинал\Учёба ВУЗ\2 курс\Web 2 курс\Githubproject\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\obj\Debug\TV_Artemev_Shadrina_24gr.exe
+D:\Фото-видео файлы  оригинал\Учёба ВУЗ\2 курс\Web 2 курс\Githubproject\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\obj\Debug\TV_Artemev_Shadrina_24gr.pdb
