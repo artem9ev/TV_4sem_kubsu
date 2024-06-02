@@ -27,8 +27,8 @@ namespace TV_Artemev_Shadrina_24gr
         protected override void v27()
         {
             runF = new XMLMath.Run();
-            runX1 = new XMLMath.Run(new Text("0, x <= 0"));
-            runX2 = new XMLMath.Run(new Text("0, x > 3"));
+            runX1 = new XMLMath.Run(new XMLMath.Text("0, x ≤ 0"));
+            runX2 = new XMLMath.Run(new XMLMath.Text("0, x > 3"));
             XMLMath.Fraction fraction = new XMLMath.Fraction(
                 new XMLMath.Numerator(new XMLMath.Text("1")),
                 new XMLMath.Denominator(new XMLMath.Text("2")));
@@ -39,9 +39,9 @@ namespace TV_Artemev_Shadrina_24gr
                 SubArgument = new XMLMath.SubArgument(new XMLMath.Text("2"))});
             runF.AppendChild(new XMLMath.RunProperties());
             XMLMath.Delimiter delimiter = new XMLMath.Delimiter(
-                new XMLMath.Base(new Text("x + 1")));
+                new XMLMath.Base(new XMLMath.Text("x + 1")));
             runF.AppendChild(delimiter);
-            runF.AppendChild(new Text(", 0 < x <= 3"));
+            runF.AppendChild(new XMLMath.Text(", 0 < x ≤ 3"));
 
             formulaAB = new XMLMath.OfficeMath();
             formulaAB.AppendChild(new XMLMath.Text("α = 0; β = 1."));
@@ -49,15 +49,15 @@ namespace TV_Artemev_Shadrina_24gr
         protected override void v28()
         {
             runF = new XMLMath.Run();
-            runX1 = new XMLMath.Run(new Text("0, x <= 0"));
-            runX2 = new XMLMath.Run(new Text("0, x > 1"));
+            runX1 = new XMLMath.Run(new XMLMath.Text("0, x ≤ 0"));
+            runX2 = new XMLMath.Run(new XMLMath.Text("0, x > 1"));
 
             runF.AppendChild(new XMLMath.Superscript()
             {
                 Base = new XMLMath.Base(new XMLMath.Text("2")),
                 SuperArgument = new XMLMath.SuperArgument(new XMLMath.Text("x"))
             });
-            runF.AppendChild(new XMLMath.Text(" - 1 , 0 < x <= 1"));
+            runF.AppendChild(new XMLMath.Text(" - 1 , 0 < x ≤ 1"));
 
             formulaAB = new XMLMath.OfficeMath();
 

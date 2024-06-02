@@ -18,7 +18,6 @@ namespace TV_Artemev_Shadrina_24gr
         private XMLMath.Run runF;
         private XMLMath.Run runX1;
         private XMLMath.Run runX2;
-        private XMLMath.OfficeMath formulaAB;
         private float answer1, answer2;
         public Exercise17(Random rand) : base(rand)
         {
@@ -27,51 +26,45 @@ namespace TV_Artemev_Shadrina_24gr
         protected override void v27()
         {
             runF = new XMLMath.Run();
-            runX1 = new XMLMath.Run(new Text("0, x <= 0"));
-            runX2 = new XMLMath.Run(new Text("0, x > 1"));
+            runX1 = new XMLMath.Run(new XMLMath.Text("0, x < 0"));
+            runX2 = new XMLMath.Run(new XMLMath.Text("0, x > 2"));
 
-            XMLMath.Fraction fraction = new XMLMath.Fraction(
-                new XMLMath.Numerator(new XMLMath.Text("1")),
-                new XMLMath.Denominator(new XMLMath.Text("2")));
-            runF.AppendChild(fraction);
-            runF.AppendChild(new XMLMath.RunProperties(new XMLMath.NormalText()));
-            runF.AppendChild(new XMLMath.Subscript()
-            {
-                Base = new XMLMath.Base(new XMLMath.Text("log")),
-                SubArgument = new XMLMath.SubArgument(new XMLMath.Text("2"))
-            });
             runF.AppendChild(new XMLMath.RunProperties());
             XMLMath.Delimiter delimiter = new XMLMath.Delimiter(
-                new XMLMath.Base(new Text("x + 1")));
+                new XMLMath.Base(
+                    new XMLMath.Text("4x - "),
+                    new XMLMath.Superscript()
+                    {
+                        Base = new XMLMath.Base(new XMLMath.Text("x")),
+                        SuperArgument = new XMLMath.SuperArgument(new XMLMath.Text("2"))
+                    })
+                );
+            runF.AppendChild(new XMLMath.Text("a"));
             runF.AppendChild(delimiter);
-            runF.AppendChild(new Text(", 0 < x <= 3"));
-
-            formulaAB = new XMLMath.OfficeMath();
-            formulaAB.AppendChild(new XMLMath.Text("α = 0; β = 1."));
+            runF.AppendChild(new XMLMath.Text(", 0 ≤ x ≤ 2"));
         }
         protected override void v28()
         {
             runF = new XMLMath.Run();
-            runX1 = new XMLMath.Run(new Text("0, x <= 0"));
-            runX2 = new XMLMath.Run(new Text("0, x > 1"));
+            runX1 = new XMLMath.Run(
+                new XMLMath.Text("0, x ≤ -"), 
+                new XMLMath.Fraction(new XMLMath.Numerator(new XMLMath.Text("𝝅")), new XMLMath.Denominator(new XMLMath.Text("2")))
+                );
+            runX2 = new XMLMath.Run(
+                new XMLMath.Text("0, x > "),
+                new XMLMath.Fraction(new XMLMath.Numerator(new XMLMath.Text("𝝅")), new XMLMath.Denominator(new XMLMath.Text("2")))
+                );
 
+            runF.AppendChild(new XMLMath.Text("a ⋅ "));
             runF.AppendChild(new XMLMath.Superscript()
             {
-                Base = new XMLMath.Base(new XMLMath.Text("2")),
-                SuperArgument = new XMLMath.SuperArgument(new XMLMath.Text("x"))
+                Base = new XMLMath.Base(new XMLMath.Text("cos")),
+                SuperArgument = new XMLMath.SuperArgument(new XMLMath.Text("2"))
             });
-            runF.AppendChild(new XMLMath.Text(" - 1 , 0 < x <= 3"));
-
-            formulaAB = new XMLMath.OfficeMath();
-
-            formulaAB.AppendChild(new XMLMath.Text("α = -"));
-            formulaAB.AppendChild(new XMLMath.Fraction(
-                new XMLMath.Numerator(new XMLMath.Text("2")),
-                new XMLMath.Denominator(new XMLMath.Text("3"))));
-            formulaAB.AppendChild(new XMLMath.Text("; β = "));
-            formulaAB.AppendChild(new XMLMath.Fraction(
-                new XMLMath.Numerator(new XMLMath.Text("2")),
-                new XMLMath.Denominator(new XMLMath.Text("3"))));
+            runF.AppendChild(new XMLMath.Text("x , -"));
+            runF.AppendChild(new XMLMath.Fraction(new XMLMath.Numerator(new XMLMath.Text("𝝅")), new XMLMath.Denominator(new XMLMath.Text("2"))));
+            runF.AppendChild(new XMLMath.Text(" < x ≤ "));
+            runF.AppendChild(new XMLMath.Fraction(new XMLMath.Numerator(new XMLMath.Text("𝝅")), new XMLMath.Denominator(new XMLMath.Text("2"))));
         }
 
         public override void Generate(int number)
@@ -120,10 +113,6 @@ namespace TV_Artemev_Shadrina_24gr
             formula.AppendChild(new XMLMath.Text("f(x) = "));
             formula.AppendChild(delimiter);
 
-            XMLMath.Run mrunAB = new XMLMath.Run(formulaAB);
-            XMLMath.Paragraph mparaAB = new XMLMath.Paragraph(mrunAB);
-            Run runFormulaAB = new Run(mparaAB);
-
             Paragraph para = new Paragraph();
             Run run = new Run(
                 new Text(text),
@@ -140,7 +129,6 @@ namespace TV_Artemev_Shadrina_24gr
             para.AppendChild(run);
             body.AppendChild(para);
             body.AppendChild(new Paragraph(runFormula));
-            body.AppendChild(new Paragraph(runFormulaAB));
         }
         public override void WriteAnswer(Body body)
         {
