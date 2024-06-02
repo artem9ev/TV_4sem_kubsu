@@ -12,42 +12,35 @@ namespace TV_Artemev_Shadrina_24gr
 {
     internal class Exercise20 : Exercise
     {
-        private string text;
+        private string text1;
+        private string text2;
+        private string text3;
         private int number;
 
-        private float answer1, answer2;
+        private double lambda;
+        private double sigma;
+        private double p;
+        private double m;
+        private bool isV27 = false;
+
         public Exercise20(Random rand) : base(rand)
         {
 
         }
         protected override void v27()
         {
-            int min = 2;
-            int max = 5;
-            int numRyab, numYabl, numVish;
-            numRyab = rand.Next(min, max);
-            numYabl = rand.Next(min, max);
-            numVish = numRyab;
-            text = $"{number}. Садовод решил посадить вдоль дорожки к дому в ряд {numRyab} рябины, {numYabl} яблони и {numVish} вишни. " +
-                $"Он подготовил саженцы и выкопал ямы для посадки. Пока садовод отдыхал, его племянник, решив помочь дяде, " +
-                $"посадил деревца, не зная нужной последовательности. Какова вероятность, что: а) посадка окажется точно такой, " +
-                $"какой ее задумал дядя; б) на своих местах окажутся только яблони?";
-            float fact = TMath.Fact(numRyab) * TMath.Fact(numYabl) * TMath.Fact(numVish);
-            answer1 = fact * fact / TMath.Fact(numRyab + numYabl + numVish);
-            answer2 = answer1;
+            sigma = 15;
+            p = 0.97d;
+            m = 4.5d;
+            text1 = $"{number}. Отклонение веса железобетонных изделий от стандарта есть нормальная случайная величина (σ = {sigma} кг). " +
+                $"В каком диапазоне окажутся с вероятностью {p} веса изделий при их массовом изготовлении, если стандартный вес изделия равен {m} т?";
+            
         }
         protected override void v28()
         {
-            int n0 = rand.Next(6, 10);
-            int chernik1 = n0 - 4;
-            int chernik2 = rand.Next(4, 6);
-            int cgush = n0 - chernik2;
-            text = $"{number}. В киоске продаются стаканчики мороженого разных видов: шоколадное, пломбир, а также с наполнителями " +
-                $"из карамели, вареной сгущенки, черники. Студент для себя и своих друзей покупает наугад {n0} стаканчиков мороженого. " +
-                $"Какова вероятность, что он купил: а) 2 пломбира, 2 шоколадных и {chernik1} с черникой; " +
-                $"б) {chernik2} стаканчика с черничным наполнителем и {cgush} с вареной сгущенкой?";
-            answer1 = 4f * chernik1 / 125f;
-            answer2 = chernik2 * cgush / 25f;
+            lambda = 0.01d;
+            text2 = $"{number}. Вероятность выхода из строя опорного подшипника за время эксплуатации t задается формулой: "; // тут формула
+            text3 = $". Случайная величина Т — время безотказной эксплуатации подшипника (в часах). Найти числовые характеристики случайной величины: M(T), D(T), σ(T).";
         }
 
         public override void Generate(int number)
@@ -55,10 +48,12 @@ namespace TV_Artemev_Shadrina_24gr
             this.number = number;
             if (rand.Next(0, 2) == 1)
             {
+                isV27 = true;
                 v27();
             }
             else
             {
+                isV27 = false;
                 v28();
             }
         }
@@ -66,17 +61,39 @@ namespace TV_Artemev_Shadrina_24gr
         {
             Paragraph para = new Paragraph();
             Run run = new Run();
-            Text t = new Text(text);
-            run.AppendChild(t);
-            para.AppendChild(run);
-            body.AppendChild(para);
+            if (isV27)
+            {
+                run.AppendChild(new Text(text1));
+                para.AppendChild(run);
+                body.AppendChild(para);
+            }
+            else
+            {
+                XMLMath.OfficeMath formula = new XMLMath.OfficeMath();
+                XMLMath.Run mrun = new XMLMath.Run(formula);
+                XMLMath.Paragraph mpara = new XMLMath.Paragraph(mrun);
+
+                formula.AppendChild(new XMLMath.Text("P(t) = 1-"));
+                formula.AppendChild(new XMLMath.Superscript()
+                {
+                    Base = new XMLMath.Base(new XMLMath.Text("e")),
+                    SuperArgument = new XMLMath.SuperArgument(new XMLMath.Text($"-{lambda}t"))
+                });
+
+                run.AppendChild(mpara);
+                para.AppendChild(new Run(new Text(text2)));
+                para.AppendChild(run);
+                para.AppendChild(new Run(new Text(text3)));
+                body.AppendChild(para);
+            }
+            
         }
         public override void WriteAnswer(Body body)
         {
             Paragraph para = new Paragraph();
             Run run = new Run();
-            Text t = new Text($"{number}. a) {answer1};    б) {answer2};");
-            run.AppendChild(t);
+            //Text t = new Text($"{number}. a) {answer1};    б) {answer2};");
+            //run.AppendChild(t);
             para.AppendChild(run);
             body.AppendChild(para);
         }
