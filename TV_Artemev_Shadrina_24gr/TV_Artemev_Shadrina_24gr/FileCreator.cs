@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Windows.Interop;
 using System.Xml.Linq;
+using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
 using XMLMath = DocumentFormat.OpenXml.Math;
@@ -101,6 +102,38 @@ namespace TV_Artemev_Shadrina_24gr
                                         new Run(new Text($"Элемент {i}")));
                                     answersBody.AppendChild(paragraph);
                                 }*/
+
+                // Добавляем таблицу
+                Table table = new Table();
+
+                TableProperties tableProperties = new TableProperties(
+                    new TableBorders(
+                        new TopBorder { Val = new EnumValue<BorderValues>(BorderValues.Single), Size = 12 },
+                        new BottomBorder { Val = new EnumValue<BorderValues>(BorderValues.Single), Size = 12 },
+                        new LeftBorder { Val = new EnumValue<BorderValues>(BorderValues.Single), Size = 12 },
+                        new RightBorder { Val = new EnumValue<BorderValues>(BorderValues.Single), Size = 12 },
+                        new InsideHorizontalBorder { Val = new EnumValue<BorderValues>(BorderValues.Single), Size = 12 },
+                        new InsideVerticalBorder { Val = new EnumValue<BorderValues>(BorderValues.Single), Size = 12 }
+                    )
+                );
+
+                table.AppendChild(tableProperties);
+
+                TableRow headerRow = new TableRow();
+                headerRow.Append(
+                    new TableCell(new Paragraph(new Run(new Text("Header1")))),
+                    new TableCell(new Paragraph(new Run(new Text("Header2")))
+                ));
+                table.Append(headerRow);
+
+                TableRow dataRow = new TableRow();
+                dataRow.Append(
+                    new TableCell(new Paragraph(new Run(new Text("Data1")))),
+                    new TableCell(new Paragraph(new Run(new Text("Data2")))
+                ));
+                table.Append(dataRow);
+
+                questionsBody.Append(table);
 
                 XMLMath.OfficeMath formula = new XMLMath.OfficeMath();
                 XMLMath.Run mrun = new XMLMath.Run(formula);
