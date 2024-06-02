@@ -115,7 +115,7 @@ namespace TV_Artemev_Shadrina_24gr
         {
             Paragraph para = new Paragraph();
             Run run = new Run();
-            Text t = new Text($"{number}. Ф1-Ф2={F1}-({F2})={answer}");
+            Text t = new Text($"{number}. Ф(b)-Ф(a)={F1}-({F2})={answer}");
             run.AppendChild(t);
             para.AppendChild(run);
             body.AppendChild(para);
