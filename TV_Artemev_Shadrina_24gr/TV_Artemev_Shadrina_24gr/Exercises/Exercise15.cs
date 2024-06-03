@@ -314,7 +314,7 @@ namespace TV_Artemev_Shadrina_24gr
             double DX = x[0] * x[0] * px[0] + x[1] * x[1] * px[1] + x[2] * x[2] * px[2] - MX * MX;
             double DY = y[0] * y[0] * py[0] + y[1] * y[1] * py[1] - MY * MY;
             body.AppendChild(new Paragraph(new Run(
-                    new Text($"1) M(X) = {MX}; M(Y) = {MY}"),
+                    new Text($"{number}. 1) M(X) = {MX}; M(Y) = {MY}"),
                     new CarriageReturn(),
                     new Text($"D(X) = {DX}; D(Y) = {DY}")
                     )));

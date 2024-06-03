@@ -98,3 +98,12 @@ D:\Фото-видео файлы  оригинал\Учёба ВУЗ\2 курс
 D:\Фото-видео файлы  оригинал\Учёба ВУЗ\2 курс\Web 2 курс\Githubproject\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\bin\Debug\Accord.Math.xml
 D:\Фото-видео файлы  оригинал\Учёба ВУЗ\2 курс\Web 2 курс\Githubproject\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\bin\Debug\Accord.Math.Core.xml
 D:\Фото-видео файлы  оригинал\Учёба ВУЗ\2 курс\Web 2 курс\Githubproject\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\bin\Debug\Accord.Statistics.xml
+K:\bread\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\bin\Debug\Accord.dll.config
+K:\bread\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\bin\Debug\Accord.dll
+K:\bread\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\bin\Debug\Accord.Math.Core.dll
+K:\bread\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\bin\Debug\Accord.Math.dll
+K:\bread\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\bin\Debug\Accord.Statistics.dll
+K:\bread\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\bin\Debug\Accord.xml
+K:\bread\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\bin\Debug\Accord.Math.xml
+K:\bread\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\bin\Debug\Accord.Math.Core.xml
+K:\bread\TV_4sem_kubsu\TV_Artemev_Shadrina_24gr\TV_Artemev_Shadrina_24gr\bin\Debug\Accord.Statistics.xml

@@ -21,19 +21,21 @@ namespace TV_Artemev_Shadrina_24gr
         private XMLMath.Run runX1;
         private XMLMath.Run runX2;
         private XMLMath.OfficeMath formulaAB;
-        private double alpha, beta, p;
+        private double alpha, beta, p, y;
         public Exercise16(Random rand) : base(rand)
         {
             text = $"{number}. Дана функция распределения F(x) непрерывной случайной величины X.";
         }
         protected override void v27()
         {
+            p = rand.Next(0, 3) + 2;
+            y = rand.Next(0, 3) + 1;
             runF = new XMLMath.Run();
             runX1 = new XMLMath.Run(new XMLMath.Text("0, x ≤ 0"));
             runX2 = new XMLMath.Run(new XMLMath.Text("0, x > 3"));
             XMLMath.Fraction fraction = new XMLMath.Fraction(
                 new XMLMath.Numerator(new XMLMath.Text("1")),
-                new XMLMath.Denominator(new XMLMath.Text("2")));
+                new XMLMath.Denominator(new XMLMath.Text($"{p}")));
             runF.AppendChild(fraction);
             runF.AppendChild(new XMLMath.RunProperties(new XMLMath.NormalText()));
             runF.AppendChild(new XMLMath.Subscript() { 
@@ -41,7 +43,7 @@ namespace TV_Artemev_Shadrina_24gr
                 SubArgument = new XMLMath.SubArgument(new XMLMath.Text("2"))});
             runF.AppendChild(new XMLMath.RunProperties());
             XMLMath.Delimiter delimiter = new XMLMath.Delimiter(
-                new XMLMath.Base(new XMLMath.Text("x + 1")));
+                new XMLMath.Base(new XMLMath.Text($"x + {y}")));
             runF.AppendChild(delimiter);
             runF.AppendChild(new XMLMath.Text(", 0 < x ≤ 3"));
 
@@ -52,16 +54,18 @@ namespace TV_Artemev_Shadrina_24gr
         }
         protected override void v28()
         {
+            p = rand.Next(0, 2) + 2;
+            y = rand.Next(0, 3) + 1;
             runF = new XMLMath.Run();
             runX1 = new XMLMath.Run(new XMLMath.Text("0, x ≤ 0"));
             runX2 = new XMLMath.Run(new XMLMath.Text("0, x > 1"));
 
             runF.AppendChild(new XMLMath.Superscript()
             {
-                Base = new XMLMath.Base(new XMLMath.Text("2")),
+                Base = new XMLMath.Base(new XMLMath.Text($"{p}")),
                 SuperArgument = new XMLMath.SuperArgument(new XMLMath.Text("x"))
             });
-            runF.AppendChild(new XMLMath.Text(" - 1 , 0 < x ≤ 1"));
+            runF.AppendChild(new XMLMath.Text($" - {y}, 0 < x ≤ 1"));
 
             formulaAB = new XMLMath.OfficeMath();
 
@@ -155,12 +159,13 @@ namespace TV_Artemev_Shadrina_24gr
 
             if (isV27)
             {
-                XMLMath.Run rx1 = new XMLMath.Run(new XMLMath.Text("0, x≤0"));
-                XMLMath.Run rx2 = new XMLMath.Run(
-                    new XMLMath.Fraction(new XMLMath.Numerator(new XMLMath.Text("1")), new XMLMath.Denominator(new XMLMath.Text($"{p}ln(2)(x+y)"))),
-                    new XMLMath.Text("0, 0<x≤3")
-                    );
-                XMLMath.Run rx3 = new XMLMath.Run(new XMLMath.Text("0, x>3"));
+                double x1 = 3;
+                double x0 = 0;
+                //double ansF = 1 / p / Math.Log(2) / (x1 + y);
+                double MX = (x1 + y - y) * Math.Log(x1 + y) / p / Math.Log(2) - (x0 + y - y) * Math.Log(x0 + y) / p / Math.Log(2);
+                double DX = (y * Math.Log(x1 + y) + x1 * x1 / 2 - y * x1) / p / Math.Log(2) - (y * Math.Log(x0 + y) + x0 * x0 / 2 - y * x0) / p / Math.Log(2);
+                double SX = Math.Sqrt(DX);
+                double PX = Math.Log(beta + y) / p - Math.Log(alpha + y) / p;
                 XMLMath.Matrix matr = new XMLMath.Matrix(
                 new XMLMath.MatrixProperties(
                     new XMLMath.MatrixColumns(
@@ -169,37 +174,94 @@ namespace TV_Artemev_Shadrina_24gr
                                 new XMLMath.MatrixColumnCount() { Val = 1 },
                                 new XMLMath.MatrixColumnJustification() { Val = XMLMath.HorizontalAlignmentValues.Left })))),
                     new XMLMath.MatrixRow(
-                        new XMLMath.Base(rx1)),
+                        new XMLMath.Base(new XMLMath.Text("0, x≤0"))),
                     new XMLMath.MatrixRow(
-                        new XMLMath.Base(rx2)),
+                        new XMLMath.Base(
+                            new XMLMath.Fraction(
+                                new XMLMath.Numerator(new XMLMath.Text("1")),
+                                new XMLMath.Denominator(new Text($"{p}ln"), new XMLMath.Text($"(2)(x+{y})"))
+                                )),
+                            new XMLMath.Text($", 0<x≤3")),
                     new XMLMath.MatrixRow(
-                        new XMLMath.Base(rx3))
+                        new XMLMath.Base(new XMLMath.Text("0, x>3")))
                     );
                 formula.AppendChild(new XMLMath.Text("f(x) = "));
-                formula.AppendChild(matr);
+                formula.AppendChild(new XMLMath.Delimiter(
+                    new XMLMath.DelimiterProperties(
+                        new XMLMath.Shape() { Val = XMLMath.ShapeDelimiterValues.Match },
+                        new XMLMath.BeginChar() { Val = "{" },
+                        new XMLMath.EndChar() { Val = "" }),
+                    new XMLMath.Base(matr)));
                 formula.AppendChild(new CarriageReturn());
 
-                formula.AppendChild(new XMLMath.Text("M(x) = "));
-                formula.AppendChild(matr);
+                formula.AppendChild(new XMLMath.Text($"M(x) = {MX}"));
+                /*formula.AppendChild(new XMLMath.Fraction(
+                    new XMLMath.Numerator(new XMLMath.Text("3-y"), new Text("ln"), new XMLMath.Text("(3+y)-y"), new Text("ln"), new XMLMath.Text("(y)")),
+                    new XMLMath.Denominator(new XMLMath.Text($"{p}"), new Text("ln"), new XMLMath.Text("(2)")))
+                    );*/
                 formula.AppendChild(new CarriageReturn());
 
-                formula.AppendChild(new XMLMath.Text("D(x) = "));
-                formula.AppendChild(matr);
+                formula.AppendChild(new XMLMath.Text($"D(x) = {DX}"));
                 formula.AppendChild(new CarriageReturn());
 
-                formula.AppendChild(new XMLMath.Text("σ(x) = "));
-                formula.AppendChild(matr);
+                formula.AppendChild(new XMLMath.Text($"σ(x) = {SX}"));
                 formula.AppendChild(new CarriageReturn());
 
-                formula.AppendChild(new XMLMath.Text("P(α < X < β) = "));
-                formula.AppendChild(matr);
+                formula.AppendChild(new XMLMath.Text($"P(α < X < β) = {PX}"));
                 formula.AppendChild(new CarriageReturn());
             }
             else
             {
+                double x1 = 1;
+                double x0 = 0;
+                double MX = (x1 * p - p / Math.Log(p)) - (x0 - 1 / Math.Log(p));
+                double DX = (x1 * x1 * p + 2 * p / Math.Log(p) / Math.Log(p) - 2 * x1 * p / Math.Log(p)) -
+                    (x0 * x0 + 2 / Math.Log(p) / Math.Log(p) - 2 * x1 / Math.Log(p));
+                double SX = Math.Sqrt(DX);
+                double PX = Math.Pow(p, beta) - 1 - (Math.Pow(p, alpha) - 1);
+                XMLMath.Matrix matr = new XMLMath.Matrix(
+                new XMLMath.MatrixProperties(
+                    new XMLMath.MatrixColumns(
+                        new XMLMath.MatrixColumn(
+                            new XMLMath.MatrixColumnProperties(
+                                new XMLMath.MatrixColumnCount() { Val = 1 },
+                                new XMLMath.MatrixColumnJustification() { Val = XMLMath.HorizontalAlignmentValues.Left })))),
+                    new XMLMath.MatrixRow(
+                        new XMLMath.Base(new XMLMath.Text("0, x≤0"))),
+                    new XMLMath.MatrixRow(
+                        new XMLMath.Base(
+                            new Text($"ln"), 
+                            new XMLMath.Text($"({p})"),
+                            new XMLMath.Superscript()
+                            {
+                                Base = new XMLMath.Base(new XMLMath.Text($"{p}")),
+                                SuperArgument = new XMLMath.SuperArgument(new XMLMath.Text("x"))
+                            },
+                            new XMLMath.Text($", 0<x≤1"))),
+                    new XMLMath.MatrixRow(
+                        new XMLMath.Base(new XMLMath.Text("0, x>1")))
+                    );
+                formula.AppendChild(new XMLMath.Text("f(x) = "));
+                formula.AppendChild(new XMLMath.Delimiter(
+                    new XMLMath.DelimiterProperties(
+                        new XMLMath.Shape() { Val = XMLMath.ShapeDelimiterValues.Match },
+                        new XMLMath.BeginChar() { Val = "{" },
+                        new XMLMath.EndChar() { Val = "" }),
+                    new XMLMath.Base(matr)));
+                formula.AppendChild(new CarriageReturn());
 
+                formula.AppendChild(new XMLMath.Text($"M(x) = {MX}"));
+                formula.AppendChild(new CarriageReturn());
+
+                formula.AppendChild(new XMLMath.Text($"D(x) = {DX}"));
+                formula.AppendChild(new CarriageReturn());
+
+                formula.AppendChild(new XMLMath.Text($"σ(x) = {SX}"));
+                formula.AppendChild(new CarriageReturn());
+
+                formula.AppendChild(new XMLMath.Text($"P(α < X < β) = {PX}"));
+                formula.AppendChild(new CarriageReturn());
             }
-
             Paragraph para = new Paragraph();
             Run run = new Run();
             Text t = new Text($"{number}. ");
