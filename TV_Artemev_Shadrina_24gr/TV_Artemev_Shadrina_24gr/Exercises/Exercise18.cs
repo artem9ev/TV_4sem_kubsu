@@ -23,8 +23,7 @@ namespace TV_Artemev_Shadrina_24gr
         private float answer1, answer2;
         public Exercise18(Random rand) : base(rand)
         {
-            text = $"{number}. Дана плотность вероятности f(x) непрерывной случайной величины X, имеющая " +
-                $"две ненулевые составляющие формулы.";
+            
         }
         protected override void v27()
         {
@@ -80,6 +79,8 @@ namespace TV_Artemev_Shadrina_24gr
         public override void Generate(int number)
         {
             this.number = number;
+            text = $"{number}. Дана плотность вероятности f(x) непрерывной случайной величины X, имеющая " +
+                $"две ненулевые составляющие формулы.";
             if (rand.Next(0, 2) == 1)
             {
                 v27();

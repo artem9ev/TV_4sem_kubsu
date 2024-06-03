@@ -24,7 +24,7 @@ namespace TV_Artemev_Shadrina_24gr
         private double alpha, beta, p, y;
         public Exercise16(Random rand) : base(rand)
         {
-            text = $"{number}. Дана функция распределения F(x) непрерывной случайной величины X.";
+            
         }
         protected override void v27()
         {
@@ -84,6 +84,7 @@ namespace TV_Artemev_Shadrina_24gr
         public override void Generate(int number)
         {
             this.number = number;
+            text = $"{number}. Дана функция распределения F(x) непрерывной случайной величины X.";
             if (rand.Next(0, 2) == 1)
             {
                 isV27 = true;
