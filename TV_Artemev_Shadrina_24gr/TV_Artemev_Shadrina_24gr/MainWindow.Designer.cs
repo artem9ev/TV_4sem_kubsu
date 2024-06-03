@@ -57,7 +57,7 @@
             // 
             this.saveFile_button.Enabled = false;
             this.saveFile_button.Location = new System.Drawing.Point(33, 360);
-            this.saveFile_button.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.saveFile_button.Margin = new System.Windows.Forms.Padding(2);
             this.saveFile_button.Name = "saveFile_button";
             this.saveFile_button.Size = new System.Drawing.Size(112, 20);
             this.saveFile_button.TabIndex = 0;
@@ -68,7 +68,7 @@
             // savePath_textBox
             // 
             this.savePath_textBox.Location = new System.Drawing.Point(124, 333);
-            this.savePath_textBox.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.savePath_textBox.Margin = new System.Windows.Forms.Padding(2);
             this.savePath_textBox.Name = "savePath_textBox";
             this.savePath_textBox.ReadOnly = true;
             this.savePath_textBox.Size = new System.Drawing.Size(477, 20);
@@ -93,7 +93,7 @@
             // openSaveFileDialog_button
             // 
             this.openSaveFileDialog_button.Location = new System.Drawing.Point(33, 331);
-            this.openSaveFileDialog_button.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.openSaveFileDialog_button.Margin = new System.Windows.Forms.Padding(2);
             this.openSaveFileDialog_button.Name = "openSaveFileDialog_button";
             this.openSaveFileDialog_button.Size = new System.Drawing.Size(88, 20);
             this.openSaveFileDialog_button.TabIndex = 5;
@@ -185,11 +185,11 @@
             this.Controls.Add(label1);
             this.Controls.Add(this.savePath_textBox);
             this.Controls.Add(this.saveFile_button);
-            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Margin = new System.Windows.Forms.Padding(2);
             this.MaximumSize = new System.Drawing.Size(680, 460);
             this.MinimumSize = new System.Drawing.Size(680, 460);
             this.Name = "MainWindow";
-            this.Text = "Form1";
+            this.Text = "Генератор вариантов";
             this.Load += new System.EventHandler(this.Form1_Load);
             ((System.ComponentModel.ISupportInitialize)(this.numOfVar)).EndInit();
             this.ResumeLayout(false);

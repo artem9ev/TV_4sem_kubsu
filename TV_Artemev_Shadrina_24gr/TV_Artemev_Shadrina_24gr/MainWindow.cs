@@ -26,7 +26,7 @@ namespace TV_Artemev_Shadrina_24gr
             _creator = new FileCreator();
             savePath_textBox.Text = _creator.SavingQuestionsPath;
             saveFileDialog.FileName = _creator.SavingQuestionsPath;
-            checkedExercises.SelectedValueChanged += new EventHandler(checkedExercises_Clicked);
+            checkedExercises.DoubleClick += new EventHandler(checkedExercises_Clicked);
         }
 
         private void label1_Click(object sender, EventArgs e)
@@ -48,6 +48,18 @@ namespace TV_Artemev_Shadrina_24gr
                 _creator.SavingQuestionsPath = _saveQuestionsPath;
                 _creator.SavingAnswersPath = _saveAnswersPath;
                 _creator.CreateWordDoc(ref checkedExercises, (int)numOfVar.Value);
+                string message = "Файлы сохранены!";
+                string caption = "Успех!";
+                MessageBoxButtons buttons = MessageBoxButtons.OK;
+                DialogResult result;
+
+                // Displays the MessageBox.
+                result = MessageBox.Show(message, caption, buttons);
+                if (result == System.Windows.Forms.DialogResult.OK)
+                {
+                    unchekAllAtEnd();
+                }
+
             }
         }
 
@@ -85,6 +97,10 @@ namespace TV_Artemev_Shadrina_24gr
         }
         // кнопка "Очистить выбор"
         private void uncheckAll_Click(object sender, EventArgs e)
+        {
+            unchekAllAtEnd();
+        }
+        private void unchekAllAtEnd()
         {
             for (int i = 0; i < checkedExercises.Items.Count; i++)
             {
