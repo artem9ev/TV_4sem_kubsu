@@ -15,18 +15,21 @@ namespace TV_Artemev_Shadrina_24gr
         private string text;
         private int number;
 
+        private bool isV27 = false;
         private XMLMath.Run runF;
         private XMLMath.Run runX1;
         private XMLMath.Run runX2;
         private XMLMath.Run runX3;
         private XMLMath.OfficeMath formulaAB;
-        private float answer1, answer2;
+        private double alpha, beta;
         public Exercise18(Random rand) : base(rand)
         {
             
         }
         protected override void v27()
         {
+            alpha = rand.Next(0, 4) - 1;
+            beta = rand.Next(0, 4) + 6;
             runF = new XMLMath.Run();
             runX1 = new XMLMath.Run(new XMLMath.Text("0, x≤-2;"));
             runX2 = new XMLMath.Run(
@@ -48,10 +51,12 @@ namespace TV_Artemev_Shadrina_24gr
             runF.AppendChild(new XMLMath.Text(", -2<x≤4;"));
 
             formulaAB = new XMLMath.OfficeMath();
-            formulaAB.AppendChild(new XMLMath.Text("α = -1; β = 10."));
+            formulaAB.AppendChild(new XMLMath.Text($"α = {alpha}; β = {beta}."));
         }
         protected override void v28()
         {
+            alpha = rand.Next(0, 4) - 2;
+            beta = rand.Next(0, 4) + 3;
             runF = new XMLMath.Run();
             runX1 = new XMLMath.Run(new XMLMath.Text("0, x≤1;"));
             runX2 = new XMLMath.Run(
@@ -73,7 +78,8 @@ namespace TV_Artemev_Shadrina_24gr
             runF.AppendChild(new XMLMath.Text(";"));
 
             formulaAB = new XMLMath.OfficeMath();
-            formulaAB.AppendChild(new XMLMath.Text("α = 0; β = 4."));
+            formulaAB.AppendChild(new XMLMath.Text($"α = {alpha}; β = {beta}."));
+            
         }
 
         public override void Generate(int number)
@@ -83,10 +89,12 @@ namespace TV_Artemev_Shadrina_24gr
                 $"две ненулевые составляющие формулы.";
             if (rand.Next(0, 2) == 1)
             {
+                isV27 = true;
                 v27();
             }
             else
             {
+                isV27 = false;
                 v28();
             }
         }
@@ -168,12 +176,166 @@ namespace TV_Artemev_Shadrina_24gr
         }
         public override void WriteAnswer(Body body)
         {
+            XMLMath.OfficeMath formula = new XMLMath.OfficeMath();
+            XMLMath.Run mrun = new XMLMath.Run(formula);
+            XMLMath.Paragraph mpara = new XMLMath.Paragraph(mrun);
+
+            if (isV27)
+            {
+                XMLMath.Matrix matr = new XMLMath.Matrix(
+                new XMLMath.MatrixProperties(
+                    new XMLMath.MatrixColumns(
+                        new XMLMath.MatrixColumn(
+                            new XMLMath.MatrixColumnProperties(
+                                new XMLMath.MatrixColumnCount() { Val = 1 },
+                                new XMLMath.MatrixColumnJustification() { Val = XMLMath.HorizontalAlignmentValues.Left })))),
+                    new XMLMath.MatrixRow(
+                        new XMLMath.Base(new XMLMath.Text($"0, x<-2"))),
+                    new XMLMath.MatrixRow(
+                        new XMLMath.Base(
+                            new XMLMath.Fraction(
+                                new XMLMath.Numerator(new XMLMath.Superscript()
+                                {
+                                    Base = new XMLMath.Base(new XMLMath.Text($"x")),
+                                    SuperArgument = new XMLMath.SuperArgument(new XMLMath.Text("2"))
+                                }),
+                                new XMLMath.Denominator(new XMLMath.Text("54"))),
+                            new XMLMath.Text("+"),
+                            new XMLMath.Fraction(
+                                new XMLMath.Numerator(new XMLMath.Text("2x")),
+                                new XMLMath.Denominator(new XMLMath.Text("27"))),
+                            new XMLMath.Text("+"),
+                            new XMLMath.Fraction(
+                                new XMLMath.Numerator(new XMLMath.Text("2")),
+                                new XMLMath.Denominator(new XMLMath.Text("27"))),
+                            new XMLMath.Text($", -2<x≤4"))),
+                    new XMLMath.MatrixRow(new XMLMath.Base(
+                        new XMLMath.Fraction(new XMLMath.Numerator(new XMLMath.Text("2x")), new XMLMath.Denominator(new XMLMath.Text("9"))),
+                            new XMLMath.Text("-"),
+                            new XMLMath.Fraction(new XMLMath.Numerator(new XMLMath.Text("2")), new XMLMath.Denominator(new XMLMath.Text("9"))),
+                            new XMLMath.Text(", 4<x≤ "),
+                            new XMLMath.Fraction(new XMLMath.Numerator(new XMLMath.Text("11")), new XMLMath.Denominator(new XMLMath.Text("2"))),
+                            new XMLMath.Text(";"))),
+                    new XMLMath.MatrixRow(new XMLMath.Base(
+                        new XMLMath.Text("1, x>"),
+                        new XMLMath.Fraction(new XMLMath.Numerator(new XMLMath.Text("11")), new XMLMath.Denominator(new XMLMath.Text("2"))),
+                        new XMLMath.Text(";")))
+                    );
+                formula.AppendChild(new Text("1) F(x) = "));
+                formula.AppendChild(new XMLMath.Delimiter(
+                    new XMLMath.DelimiterProperties(
+                        new XMLMath.Shape() { Val = XMLMath.ShapeDelimiterValues.Match },
+                        new XMLMath.BeginChar() { Val = "{" },
+                        new XMLMath.EndChar() { Val = "" }),
+                    new XMLMath.Base(matr)));
+                formula.AppendChild(new CarriageReturn());
+                formula.AppendChild(new XMLMath.Text("2) P(α < X < β) = F(α) - F(β) = "));
+                formula.AppendChild(new XMLMath.Text($"{GetFX27(beta) - GetFX27(alpha)}"));
+                formula.AppendChild(new CarriageReturn());
+                formula.AppendChild(new XMLMath.Text("3) M(x) = 2,9167; D(x) = 9,07638; σ(x) = 1,75396"));
+            }
+            else
+            {
+                XMLMath.Matrix matr = new XMLMath.Matrix(
+                new XMLMath.MatrixProperties(
+                    new XMLMath.MatrixColumns(
+                        new XMLMath.MatrixColumn(
+                            new XMLMath.MatrixColumnProperties(
+                                new XMLMath.MatrixColumnCount() { Val = 1 },
+                                new XMLMath.MatrixColumnJustification() { Val = XMLMath.HorizontalAlignmentValues.Left })))),
+                    new XMLMath.MatrixRow(
+                        new XMLMath.Base(new XMLMath.Text($"0, x<1"))),
+                    new XMLMath.MatrixRow(
+                        new XMLMath.Base(
+                            new XMLMath.Fraction(
+                                new XMLMath.Numerator(new XMLMath.Superscript()
+                                {
+                                    Base = new XMLMath.Base(new XMLMath.Text("(x-1)")),
+                                    SuperArgument = new XMLMath.SuperArgument(new XMLMath.Text("3"))
+                                }),
+                                new XMLMath.Denominator(new XMLMath.Text($"88"))
+                                ),
+                            new XMLMath.Text("1<x≤5")
+                            )),
+                    new XMLMath.MatrixRow(
+                        new XMLMath.Base(
+                            new XMLMath.Fraction(
+                                new XMLMath.Numerator(new XMLMath.Text("3x")),
+                                new XMLMath.Denominator(new XMLMath.Text($"11"))
+                                ),
+                            new XMLMath.Text("-"),
+                            new XMLMath.Fraction(
+                                new XMLMath.Numerator(new XMLMath.Text("10")),
+                                new XMLMath.Denominator(new XMLMath.Text($"11"))
+                                ),
+                            new XMLMath.Text("5<x≤6")
+                            )),
+                    new XMLMath.MatrixRow(
+                        new XMLMath.Base(new XMLMath.Text($"1, x>6")))
+                    );
+                formula.AppendChild(new XMLMath.Text("F(x) = "));
+                formula.AppendChild(new XMLMath.Delimiter(
+                    new XMLMath.DelimiterProperties(
+                        new XMLMath.Shape() { Val = XMLMath.ShapeDelimiterValues.Match },
+                        new XMLMath.BeginChar() { Val = "{" },
+                        new XMLMath.EndChar() { Val = "" }),
+                    new XMLMath.Base(matr)));
+                formula.AppendChild(new CarriageReturn());
+                formula.AppendChild(new XMLMath.Text("2) P(α < X < β) = F(α) - F(β) = "));
+                formula.AppendChild(new XMLMath.Text($"{GetFX28(beta) - GetFX28(alpha)}"));
+                formula.AppendChild(new CarriageReturn());
+                formula.AppendChild(new XMLMath.Text($"3) M(x) = {(22 * 4 + 9) / 22}; D(x) = 0,9054; σ(x) = 0,9515"));
+            }
+
             Paragraph para = new Paragraph();
             Run run = new Run();
-            Text t = new Text($"{number}. a) {answer1};    б) {answer2};");
+            Text t = new Text($"{number}. ");
             run.AppendChild(t);
+            run.AppendChild(mpara);
             para.AppendChild(run);
             body.AppendChild(para);
+        }
+        private double GetFX27(double x)
+        {
+            double res = 0;
+            if (x <= -2)
+            {
+                res = 0;
+            }
+            else if (x <= 4 && x > -2)
+            {
+                res = x * x / 54d + 2 * x / 27 + 2 / 27;
+            }
+            else if (x <= 11d/2d && x > 4)
+            {
+                res = 2 * x / 9 - 2 / 9;
+            }
+            else if (x > 11d/2d)
+            {
+                res = 1;
+            }
+            return res;
+        }
+        private double GetFX28(double x)
+        {
+            double res = 0;
+            if (x <= 1)
+            {
+                res = 0;
+            }
+            else if (x <= 5 && x > 1)
+            {
+                res = x * x / 88d;
+            }
+            else if (x < 6 && x > 5)
+            {
+                res = 3 * x / 11d - 10d / 11d;
+            }
+            else if (x > 6)
+            {
+                res = 1;
+            }
+            return res;
         }
     }
 }
